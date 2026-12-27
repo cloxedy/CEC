@@ -13,7 +13,7 @@ window.CEC.UNITS = [
         name: { ua: "Ан-32П Firekiller", en: "An-32P Firekiller" },
         role: { ua: "Пожежна авіація", en: "Firefighting Aircraft" },
         recommendedDlc: null,
-        sprite: "assets/units/ve_as_fire_plane.png",
+        sprite: "assets/units/wip.png",
         artworkKey: "an32p",
         configFile: "ExtendedData/airSupport.json",
         quickStats: {
@@ -61,7 +61,7 @@ window.CEC.UNITS = [
         name: { ua: "Су-25 «Грач»", en: "Su-25 Frogfoot" },
         role: { ua: "Штурмовик CAS", en: "CAS Ground Attack" },
         recommendedDlc: "The Last Duty",
-        sprite: "assets/units/ve_as_afu_su25.png",
+        sprite: "assets/units/wip.png",
         artworkKey: "su25",
         configFile: "ExtendedData/airSupport.json",
         quickStats: {
@@ -111,7 +111,7 @@ window.CEC.UNITS = [
         name: { ua: "F-16C Block 50", en: "F-16C Block 50" },
         role: { ua: "Багатоцільовий винищувач", en: "Multirole Fighter" },
         recommendedDlc: null,
-        sprite: null,
+        sprite: "assets/units/wip.png",
         artworkKey: "f16c",
         configFile: "ExtendedData/airSupport.json",
         quickStats: {
@@ -157,7 +157,7 @@ window.CEC.UNITS = [
         name: { ua: "A-10C Thunderbolt II", en: "A-10C Thunderbolt II" },
         role: { ua: "Важкий штурмовик CAS", en: "Heavy CAS Attacker" },
         recommendedDlc: null,
-        sprite: null,
+        sprite: "assets/units/wip.png",
         artworkKey: "a10c",
         configFile: "ExtendedData/airSupport.json",
         quickStats: {
