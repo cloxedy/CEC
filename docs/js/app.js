@@ -75,8 +75,74 @@ window.CEC.App = (() => {
         } catch (_) {}
     }
 
-    function setLanguage(lang) {
+    const SCRAMBLE_UPPER = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789/_+#-';
+    const SCRAMBLE_LOWER = 'abcdefghjkmnpqrstuvwxyz0123456789/_-';
+    const SCRAMBLE_KEYS = new Set([
+        'nav_content', 'nav_mods', 'nav_install',
+        'hero_mod_esu_sub', 'hero_mod_afus_sub', 'hero_cta_download',
+        'hangar_eyebrow', 'hangar_title',
+        'eco_eyebrow', 'eco_title',
+        'how_1_title', 'how_2_title', 'how_3_title', 'how_4_title',
+        'inst_eyebrow', 'inst_title',
+        'step_1_title', 'step_2_title', 'step_3_title',
+        'inst_tree_badge', 'inst_compat_title', 'inst_help_label', 'inst_help_btn'
+    ]);
+    const prefersReducedMotion = window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function scrambleText(el, targetText, durationMs = 300) {
+        if (!el) return;
+        if (el._scrambleRaf) {
+            cancelAnimationFrame(el._scrambleRaf);
+            el._scrambleRaf = null;
+        }
+        if (prefersReducedMotion || !targetText) {
+            el.textContent = targetText;
+            return;
+        }
+
+        const chars = Array.from(targetText);
+        const len = chars.length;
+        const lockAt = chars.map((_, i) =>
+            (i / Math.max(1, len)) * 0.68 + Math.random() * 0.28
+        );
+        const start = performance.now();
+        let lastFrame = 0;
+
+        function tick(now) {
+            const progress = Math.min(1, (now - start) / durationMs);
+            if (progress >= 1) {
+                el.textContent = targetText;
+                el._scrambleRaf = null;
+                return;
+            }
+
+            // ~19fps stepped refresh (52ms) for smooth, eye-friendly terminal decode
+            if (now - lastFrame >= 52) {
+                lastFrame = now;
+                let out = '';
+                for (let i = 0; i < len; i++) {
+                    const ch = chars[i];
+                    if (progress >= lockAt[i] || /[\s/—–\-•→()«».,:!?]/.test(ch)) {
+                        out += ch;
+                    } else {
+                        const isUpper = ch === ch.toUpperCase() && ch !== ch.toLowerCase();
+                        const pool = isUpper ? SCRAMBLE_UPPER : SCRAMBLE_LOWER;
+                        out += pool[(Math.random() * pool.length) | 0];
+                    }
+                }
+                el.textContent = out;
+            }
+
+            el._scrambleRaf = requestAnimationFrame(tick);
+        }
+
+        el._scrambleRaf = requestAnimationFrame(tick);
+    }
+
+    function setLanguage(lang, opts = {}) {
         if (!window.CEC.I18N[lang]) return;
+        const shouldAnimate = Boolean(opts.animate) && lang !== currentLang && !prefersReducedMotion;
         currentLang = lang;
         document.documentElement.lang = lang === 'ua' ? 'uk' : 'en';
         document.title = window.CEC.I18N[lang].page_title;
@@ -103,28 +169,46 @@ window.CEC.App = (() => {
         document.querySelectorAll('[data-i18n]').forEach(el => {
             const key = el.getAttribute('data-i18n');
             if (dict[key]) {
-                el.innerHTML = dict[key];
+                if (shouldAnimate && SCRAMBLE_KEYS.has(key)) {
+                    scrambleText(el, dict[key], 300);
+                } else {
+                    if (el._scrambleRaf) {
+                        cancelAnimationFrame(el._scrambleRaf);
+                        el._scrambleRaf = null;
+                    }
+                    el.innerHTML = dict[key];
+                }
             }
         });
 
-        updateFilterLabels();
-        updateFlipAllButton();
+        updateFilterLabels(shouldAnimate);
+        updateFlipAllButton(shouldAnimate);
         renderHangar();
+
+        if (shouldAnimate) {
+            document.querySelectorAll('#hangar-grid .card-front h3').forEach(h3 => {
+                scrambleText(h3, h3.textContent, 300);
+            });
+        }
     }
 
-    function updateFilterLabels() {
+    function updateFilterLabels(animate = false) {
         const units = window.CEC.UNITS;
         const t = window.CEC.I18N[currentLang];
         const esuCount = units.filter(u => u.faction === 'ESU').length;
         const afusCount = units.filter(u => u.faction === 'AFUS').length;
 
-        const btnAll = document.getElementById('filter-all');
-        const btnEsu = document.getElementById('filter-ESU');
-        const btnAfus = document.getElementById('filter-AFUS');
+        const pairs = [
+            [document.getElementById('filter-all'), `${t.filter_all} (${units.length})`],
+            [document.getElementById('filter-ESU'), `${t.filter_esu} (${esuCount})`],
+            [document.getElementById('filter-AFUS'), `${t.filter_afus} (${afusCount})`]
+        ];
 
-        if (btnAll) btnAll.textContent = `${t.filter_all} (${units.length})`;
-        if (btnEsu) btnEsu.textContent = `${t.filter_esu} (${esuCount})`;
-        if (btnAfus) btnAfus.textContent = `${t.filter_afus} (${afusCount})`;
+        pairs.forEach(([btn, text]) => {
+            if (!btn) return;
+            if (animate) scrambleText(btn, text, 260);
+            else btn.textContent = text;
+        });
     }
 
     function setFilter(faction) {
@@ -155,13 +239,15 @@ window.CEC.App = (() => {
         updateFlipAllButton();
     }
 
-    function updateFlipAllButton() {
+    function updateFlipAllButton(animate = false) {
         const btn = document.getElementById('flip-all-btn');
         if (!btn) return;
         const t = window.CEC.I18N[currentLang];
         const label = btn.querySelector('[data-flip-label]');
         if (label) {
-            label.textContent = allFlipped ? t.hangar_reset_all : t.hangar_flip_all;
+            const text = allFlipped ? t.hangar_reset_all : t.hangar_flip_all;
+            if (animate) scrambleText(label, text, 260);
+            else label.textContent = text;
         }
     }
 
@@ -349,7 +435,7 @@ window.CEC.App = (() => {
     function syncViewportUnit() {
         const cw = document.documentElement.clientWidth || window.innerWidth;
         const ch = window.innerHeight || 900;
-        const u = Math.min(cw / 1440, ch / 900, 1.0) * 0.88;
+        const u = Math.min(cw / 1440, (ch / 900) * 0.88, 0.88);
         const heroX = Math.max(0, (cw - 1440 * u) / 2);
         document.documentElement.style.setProperty('--u', `${u.toFixed(4)}px`);
         document.documentElement.style.setProperty('--hero-x', `${heroX.toFixed(2)}px`);
@@ -363,10 +449,10 @@ window.CEC.App = (() => {
         window.addEventListener('resize', syncViewportUnit, { passive: true });
         const uaBtn = document.getElementById('lang-ua');
         const enBtn = document.getElementById('lang-en');
-        if (uaBtn) uaBtn.addEventListener('click', () => setLanguage('ua'));
-        if (enBtn) enBtn.addEventListener('click', () => setLanguage('en'));
+        if (uaBtn) uaBtn.addEventListener('click', () => setLanguage('ua', { animate: true }));
+        if (enBtn) enBtn.addEventListener('click', () => setLanguage('en', { animate: true }));
         document.querySelectorAll('[data-lang-switch]').forEach(btn => {
-            btn.addEventListener('click', () => setLanguage(btn.getAttribute('data-lang-switch')));
+            btn.addEventListener('click', () => setLanguage(btn.getAttribute('data-lang-switch'), { animate: true }));
         });
 
         document.querySelectorAll('[data-filter]').forEach(btn => {
@@ -396,7 +482,7 @@ window.CEC.App = (() => {
             });
         });
 
-        setLanguage(currentLang);
+        setLanguage(currentLang, { animate: false });
 
         // Race-safe fallback for Ecosystem ESU/AFUS background photos (.jpg -> .png -> .webp -> clean hide)
         document.querySelectorAll('.eco-card-bg-img').forEach(img => {
