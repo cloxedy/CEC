@@ -1,0 +1,27 @@
+# Build outputs
+bin/
+obj/
+*.pdb
+*.nupkg
+
+# IDE & local user settings
+.vs/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+Directory.Build.props.user
+
+# Decompiled game code & external archives
+decompiled/
+tools/*.zip
+
+# Logs & OS junk
+*.log
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+tools/.venv/
+tools/_out/

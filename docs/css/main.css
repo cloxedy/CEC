@@ -1,0 +1,995 @@
+/* =========================================================
+   CEC (cloxedy's Extended Core) — Exact Figma 1:1 Stylesheet
+   Bundled Eurostile Extended Bold + Fixel Display fonts,
+   1440-proportional full-bleed viewport scaling (--u = 100vw / 1440),
+   visible monochrome grain, difference Core bar, and WebGL2 refraction.
+   ========================================================= */
+
+@font-face {
+    font-family: 'CEC Eurostile Extended';
+    src: url('../assets/fonts/EurostileExtendedBlack.woff2') format('woff2'),
+         url('../assets/fonts/EurostileExtendedBlack.ttf') format('truetype');
+    font-weight: 700 900;
+    font-style: normal;
+    font-display: block;
+}
+
+@font-face {
+    font-family: 'CEC Fixel Display';
+    src: url('../assets/fonts/FixelDisplay-Regular.otf') format('opentype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: block;
+}
+
+@font-face {
+    font-family: 'CEC Fixel Display';
+    src: url('../assets/fonts/FixelDisplay-Bold.otf') format('opentype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: block;
+}
+
+:root {
+    --u: min(calc(100vw / 1440), calc(100vh / 900), 1px);
+    --hero-x: 0px;
+    --bg-canvas: #191919;
+    --bg-bar: #131313;
+    --border-line: #d9d9d9;
+    --border-subtle: rgba(217, 217, 217, 0.22);
+    --text-primary: #ffffff;
+    --text-muted: #979797;
+    --accent-lime: #bdf579;
+    --font-euro: 'CEC Eurostile Extended', 'CEC Fixel Display', 'Eurostile Extended', sans-serif;
+    --font-fixel: 'CEC Fixel Display', 'Fixel Display', system-ui, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-canvas);
+}
+
+body {
+    margin: 0;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-fixel);
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* =========================================================
+   PLEASANT SEAMLESS FILM GRAIN (docs/assets/noise.png)
+   Strictly inside .figma-hero — above map, below foreground text/UI
+   ========================================================= */
+.cec-grain {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: url('../assets/noise.png');
+    background-repeat: repeat;
+    background-size: 260px auto;
+    opacity: 0.72;
+}
+
+/* =========================================================
+   1. FIGMA TOP NAVBAR (1440x76 proportional full-bleed)
+   ========================================================= */
+.figma-header {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    width: 100%;
+    height: calc(76 * var(--u));
+    min-height: 56px;
+    background-color: var(--bg-bar);
+    border-bottom: 1px solid var(--border-line);
+}
+
+.figma-header-stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+/* CEC Logo: x=48, y=29..46 in 1440x76 — Hollow Neon #bdf579 Outline Hover */
+.figma-logo {
+    position: absolute;
+    left: calc(48 * var(--u));
+    top: 50%;
+    transform: translateY(-48%);
+    font-family: var(--font-euro);
+    font-weight: 700;
+    font-size: calc(40 * var(--u));
+    line-height: 1;
+    color: #ffffff;
+    -webkit-text-stroke: max(1.2px, calc(1.6 * var(--u))) transparent;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+        color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        -webkit-text-stroke-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.figma-logo:hover,
+.figma-logo:focus-visible {
+    color: transparent;
+    -webkit-text-stroke-color: var(--accent-lime);
+    filter:
+        drop-shadow(0 0 4px rgba(189, 245, 121, 0.72))
+        drop-shadow(0 0 11px rgba(189, 245, 121, 0.36));
+    outline: none;
+}
+
+/* Center Nav: centered across full-width navbar */
+.figma-nav {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    gap: calc(34 * var(--u));
+    font-family: var(--font-fixel);
+    font-weight: 700;
+    font-size: max(12px, calc(14 * var(--u)));
+    line-height: 1;
+    text-transform: uppercase;
+    color: #ffffff;
+    white-space: nowrap;
+}
+
+.figma-nav a {
+    color: #ffffff;
+    text-decoration: none;
+    transition: color 0.18s ease;
+}
+
+.figma-nav a:hover {
+    color: var(--accent-lime);
+}
+
+/* Language Switcher: anchored right next to GitHub pill (48 + 140 + 14 = 202u) */
+.figma-lang {
+    position: absolute;
+    right: calc(202 * var(--u));
+    top: 50%;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: calc(8 * var(--u));
+    font-family: var(--font-euro);
+    font-weight: 700;
+    font-size: max(11px, calc(12 * var(--u)));
+    line-height: 1;
+}
+
+.figma-lang-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: inherit;
+    font-size: inherit;
+    color: var(--text-muted);
+    transition: color 0.18s ease;
+}
+
+.figma-lang-btn:hover {
+    color: #ffffff;
+}
+
+.figma-lang-btn.is-active {
+    color: var(--accent-lime);
+}
+
+/* GitHub Pill: anchored to right edge (right = 48u, 140x35) */
+.figma-github-pill {
+    position: absolute;
+    right: calc(48 * var(--u));
+    top: 50%;
+    transform: translateY(-50%);
+    width: calc(140 * var(--u));
+    height: calc(35 * var(--u));
+    border: 1px solid #ffffff;
+    border-radius: calc(18 * var(--u));
+    color: #ffffff;
+    text-decoration: none;
+    display: block;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.figma-github-pill:hover {
+    background-color: #ffffff;
+    color: #131313;
+}
+
+.figma-github-pill:hover .figma-github-icon {
+    filter: invert(1);
+}
+
+/* Icon at x=5, y=4.5 inside 140x35 pill, size 26x25 */
+.figma-github-icon {
+    position: absolute;
+    left: calc(5 * var(--u));
+    top: 50%;
+    transform: translateY(-50%);
+    width: calc(26 * var(--u));
+    height: calc(25 * var(--u));
+    display: block;
+    transition: filter 0.2s ease;
+}
+
+.figma-github-icon img {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* "GitHub" text at x=45 inside 140x35 pill, 24px Fixel Display Regular */
+.figma-github-label {
+    position: absolute;
+    left: calc(44 * var(--u));
+    top: 50%;
+    transform: translateY(-48%);
+    font-family: var(--font-fixel);
+    font-weight: 400;
+    font-size: calc(24 * var(--u));
+    line-height: 1;
+    white-space: nowrap;
+}
+
+/* =========================================================
+   2. FIGMA HERO STAGE (1440x824 exact proportional canvas)
+   isolation: isolate ensures mix-blend-mode layers blend ONLY
+   against #191919 + Kyiv map + headline inside the Hero.
+   ========================================================= */
+.figma-hero {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    height: calc(824 * var(--u));
+    background-color: var(--bg-canvas);
+    overflow: hidden;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+/* Layer 1: Kyiv Map (Node 15:28 & pattern0_18_255, luminosity + 1u blur) */
+.figma-map-layer {
+    position: absolute;
+    left: calc(var(--hero-x) + 642 * var(--u));
+    top: 0;
+    width: calc(960 * var(--u));
+    height: calc(824 * var(--u));
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+    mix-blend-mode: luminosity;
+    -webkit-mask-image: linear-gradient(to right, #000 0%, #000 82%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 0%, #000 82%, transparent 100%);
+}
+
+.figma-map-img {
+    position: absolute;
+    left: calc(-107 * var(--u));
+    top: calc(-105 * var(--u));
+    width: calc(1808 * var(--u));
+    height: calc(1017 * var(--u));
+    max-width: none;
+    display: block;
+    filter: blur(calc(1 * var(--u)));
+}
+
+/* Layers 3 & 4: Native Headline (Nodes 8:2 glow + 16:32 crisp)
+   No z-index so .figma-diff-bar blends directly against headline + map */
+.figma-headline {
+    position: absolute;
+    left: calc(var(--hero-x) + 96 * var(--u));
+    top: calc(81 * var(--u));
+    margin: 0;
+    font-family: var(--font-euro);
+    font-weight: 700;
+    font-size: calc(96 * var(--u));
+    line-height: calc(96 * var(--u));
+    color: #ffffff;
+    white-space: nowrap;
+    letter-spacing: 0;
+}
+
+.figma-headline-line {
+    display: block;
+}
+
+.figma-headline--glow {
+    filter: blur(calc(3 * var(--u)));
+    pointer-events: none;
+    user-select: none;
+}
+
+/* Layer 5: White difference bar (Node 17:220: progressive blur 0 -> 20.6, #D8D8D8)
+   Logical 730x80 bar sits inside PAD_L=2, PAD_R=32, PAD_Y=44 -> canvas 764x168u */
+.figma-diff-bar {
+    position: absolute;
+    left: calc(var(--hero-x) + 708 * var(--u));
+    top: calc(141 * var(--u));
+    right: calc(-32 * var(--u));
+    height: calc(168 * var(--u));
+    pointer-events: none;
+    mix-blend-mode: difference;
+}
+
+.figma-diff-bar-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* Node 16:92: Subtitle (left=106, top=288, 24px Fixel Display Regular, leading 27px) */
+.figma-subtitle {
+    position: absolute;
+    left: calc(var(--hero-x) + 106 * var(--u));
+    top: calc(288 * var(--u));
+    z-index: 10;
+    font-family: var(--font-fixel);
+    font-weight: 400;
+    font-size: calc(24 * var(--u));
+    line-height: calc(27 * var(--u));
+    color: #ffffff;
+    text-shadow: 0 calc(4 * var(--u)) calc(4 * var(--u)) rgba(0, 0, 0, 0.25);
+    white-space: nowrap;
+}
+
+/* Node 18:222: Refracted 500x244 Window (left=106, top=380)
+   Container holds interactive buttons; difference blend lives ONLY on .figma-refract-frame */
+.figma-refract-box {
+    position: absolute;
+    left: calc(var(--hero-x) + 106 * var(--u));
+    top: calc(380 * var(--u));
+    width: calc(500 * var(--u));
+    height: calc(244 * var(--u));
+    z-index: 10;
+}
+
+/* Non-interactive WebGL2 Refraction Border Overlay */
+.figma-refract-frame {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    mix-blend-mode: difference;
+    filter: url(#figmaFineTexture);
+}
+
+.figma-refract-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* Diagonal-split interactive ESU / AFUS switcher inside the 454x198 inner cavity */
+.figma-mod-split {
+    position: absolute;
+    inset: calc(23 * var(--u));
+    z-index: 2;
+    overflow: hidden;
+    background-color: rgba(19, 19, 19, 0.45);
+}
+
+.figma-mod-btn {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    padding: calc(28 * var(--u)) calc(26 * var(--u));
+    transition: background-color 0.24s ease, color 0.24s ease;
+    cursor: pointer;
+}
+
+.figma-mod-btn--esu {
+    align-items: flex-start;
+    justify-content: flex-start;
+    text-align: left;
+    clip-path: polygon(0% 0%, 71.1% 0%, 27.5% 100%, 0% 100%);
+    background: linear-gradient(135deg, rgba(189, 245, 121, 0.05) 0%, transparent 65%);
+}
+
+.figma-mod-btn--esu:hover,
+.figma-mod-btn--esu:focus-visible {
+    background: linear-gradient(135deg, rgba(189, 245, 121, 0.16) 0%, rgba(189, 245, 121, 0.05) 75%);
+}
+
+.figma-mod-btn--esu:hover .figma-mod-title,
+.figma-mod-btn--esu:focus-visible .figma-mod-title {
+    color: var(--accent-lime);
+}
+
+.figma-mod-btn--afus {
+    align-items: flex-end;
+    justify-content: flex-end;
+    text-align: right;
+    clip-path: polygon(72.5% 0%, 100% 0%, 100% 100%, 28.9% 100%);
+    background: linear-gradient(315deg, rgba(255, 255, 255, 0.05) 0%, transparent 65%);
+}
+
+.figma-mod-btn--afus:hover,
+.figma-mod-btn--afus:focus-visible {
+    background: linear-gradient(315deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 75%);
+}
+
+.figma-mod-btn--afus:hover .figma-mod-title,
+.figma-mod-btn--afus:focus-visible .figma-mod-title {
+    color: #ffffff;
+}
+
+.figma-mod-title {
+    font-family: var(--font-euro);
+    font-weight: 700;
+    font-size: calc(38 * var(--u));
+    line-height: 1;
+    color: #ffffff;
+    letter-spacing: 0.02em;
+    transition: color 0.2s ease;
+}
+
+.figma-mod-sub {
+    font-family: var(--font-fixel);
+    font-weight: 400;
+    font-size: calc(15 * var(--u));
+    line-height: 1.2;
+    color: rgba(255, 255, 255, 0.72);
+    margin-top: calc(8 * var(--u));
+    white-space: nowrap;
+}
+
+/* Subtle 45deg diagonal seam matching the shader refraction split (x + y = 372 -> 71.8%,0 to 28.2%,100%) */
+.figma-mod-seam {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+    background: linear-gradient(
+        135deg,
+        transparent calc(50% - 0.6px),
+        rgba(255, 255, 255, 0.16) 50%,
+        transparent calc(50% + 0.6px)
+    );
+    transition: opacity 0.24s ease;
+}
+
+.figma-refract-box:hover .figma-mod-seam {
+    background: linear-gradient(
+        135deg,
+        transparent calc(50% - 0.8px),
+        rgba(255, 255, 255, 0.34) 50%,
+        transparent calc(50% + 0.8px)
+    );
+}
+
+/* Node 17:198: Download CTA "ЗАВАНТАЖИТИ" (left=106, top=672, w=331, h=56)
+   Airy, refined minimalist pill matching light editorial aesthetic */
+.figma-download-btn {
+    position: absolute;
+    left: calc(var(--hero-x) + 106 * var(--u));
+    top: calc(672 * var(--u));
+    width: calc(331 * var(--u));
+    height: calc(56 * var(--u));
+    z-index: 16;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.figma-download-bg {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(255, 255, 255, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    border-radius: calc(14 * var(--u));
+    box-shadow:
+        0 calc(8 * var(--u)) calc(24 * var(--u)) calc(-10 * var(--u)) rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+    transition:
+        background-color 0.24s ease,
+        border-color 0.24s ease,
+        box-shadow 0.24s ease;
+}
+
+.figma-download-content {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(12 * var(--u));
+    color: #141414;
+    transition: color 0.24s ease;
+}
+
+.figma-download-label {
+    font-family: var(--font-fixel);
+    font-weight: 700;
+    font-size: calc(22 * var(--u));
+    line-height: 1;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transform: translateY(calc(1 * var(--u)));
+}
+
+.figma-download-arrow {
+    width: calc(19 * var(--u));
+    height: calc(19 * var(--u));
+    opacity: 0.72;
+    flex-shrink: 0;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+}
+
+.figma-download-btn:hover,
+.figma-download-btn:focus-visible {
+    transform: translateY(-2px);
+}
+
+.figma-download-btn:hover .figma-download-bg,
+.figma-download-btn:focus-visible .figma-download-bg {
+    background-color: #ffffff;
+    border-color: var(--accent-lime);
+    box-shadow:
+        0 calc(12 * var(--u)) calc(28 * var(--u)) calc(-10 * var(--u)) rgba(189, 245, 121, 0.36),
+        0 0 0 1px rgba(189, 245, 121, 0.35);
+}
+
+.figma-download-btn:hover .figma-download-arrow,
+.figma-download-btn:focus-visible .figma-download-arrow {
+    opacity: 1;
+    transform: translateY(2px);
+}
+
+/* Test-mode snowfall & bottom snowdrift overlay inside Hero */
+.figma-hero-snow {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 15;
+    pointer-events: none;
+    display: block;
+}
+
+/* Hidden on desktop/tablet (>= 768px); shown instead of heavy layout on mobile */
+.cec-mobile-simple {
+    display: none;
+}
+
+/* =========================================================
+   TABLET & MOBILE RESPONSIVE (<= 1023px / <= 767px)
+   ========================================================= */
+@media (max-width: 1023px) {
+    .figma-header {
+        height: auto;
+        min-height: 0;
+    }
+    .figma-header-stage {
+        width: 100%;
+        margin: 0;
+        height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 28px;
+        gap: 16px;
+    }
+    .figma-logo,
+    .figma-nav,
+    .figma-lang,
+    .figma-github-pill,
+    .figma-github-icon,
+    .figma-github-label {
+        position: static;
+        transform: none;
+    }
+    .figma-logo {
+        font-size: 30px;
+    }
+    .figma-nav {
+        display: flex;
+        gap: 22px;
+        font-size: 13px;
+    }
+    .figma-lang {
+        font-size: 12px;
+        gap: 8px;
+    }
+    .figma-github-pill {
+        width: 126px;
+        height: 34px;
+        border-radius: 17px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 0 12px 0 6px;
+    }
+    .figma-github-icon {
+        width: 22px;
+        height: 21px;
+    }
+    .figma-github-label {
+        font-size: 19px;
+    }
+
+    .figma-hero {
+        height: auto;
+        min-height: 0;
+        padding: 40px 0 48px;
+    }
+    .figma-map-layer {
+        left: 20%;
+        right: auto;
+        top: 0;
+        width: 80%;
+        height: 100%;
+        opacity: 0.72;
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+    .figma-map-img {
+        left: -13.41%;
+        top: -12.73%;
+        width: 226.54%;
+        height: 123.44%;
+    }
+    .figma-headline--glow,
+    .figma-diff-bar {
+        display: none;
+    }
+    .figma-headline {
+        position: relative;
+        left: auto;
+        top: auto;
+        padding: 0 32px;
+        font-size: clamp(36px, 6.8vw, 56px);
+        line-height: 1.08;
+        white-space: normal;
+        text-shadow: 0 0 8px rgba(255, 255, 255, 0.28);
+    }
+    .figma-headline-core {
+        position: relative;
+        display: inline-block;
+    }
+    .figma-headline-core::after {
+        content: '';
+        position: absolute;
+        inset: -0.05em -0.14em;
+        background-color: #d8d8d8;
+        border-radius: 10px;
+        filter: blur(2.5px);
+        mix-blend-mode: difference;
+        pointer-events: none;
+    }
+    .figma-subtitle,
+    .figma-refract-box,
+    .figma-download-btn {
+        position: relative;
+        left: auto;
+        top: auto;
+        z-index: 10;
+    }
+    .figma-subtitle {
+        padding: 0 32px;
+        margin-top: 20px;
+        font-size: 19px;
+        line-height: 1.4;
+        white-space: normal;
+    }
+    .figma-refract-box {
+        width: min(calc(100% - 64px), 500px);
+        margin: 28px 0 0 32px;
+        aspect-ratio: 500 / 244;
+        height: auto;
+        container-type: inline-size;
+    }
+    .figma-mod-split {
+        inset: 4.6cqw;
+    }
+    .figma-mod-btn {
+        padding: 5.6cqw 5.2cqw;
+    }
+    .figma-mod-title {
+        font-size: clamp(22px, 7.6cqw, 38px);
+    }
+    .figma-mod-sub {
+        font-size: clamp(11px, 3cqw, 15px);
+        margin-top: 1.6cqw;
+    }
+    .figma-download-btn {
+        width: 320px;
+        height: 54px;
+        margin: 32px 0 0 32px;
+    }
+    .figma-download-bg {
+        border-radius: 13px;
+    }
+    .figma-download-content {
+        gap: 10px;
+    }
+    .figma-download-label {
+        font-size: 20px;
+        letter-spacing: 0.12em;
+        transform: translateY(1px);
+    }
+    .figma-download-arrow {
+        width: 18px;
+        height: 18px;
+    }
+}
+
+@media (max-width: 767px) {
+    .figma-header,
+    .figma-hero,
+    #hangar,
+    #ecosystem,
+    #install,
+    footer {
+        display: none !important;
+    }
+
+    .cec-mobile-simple {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        min-height: 100vh;
+        min-height: 100svh;
+        padding: 32px 24px;
+        background-color: var(--bg-canvas);
+        color: var(--text-primary);
+        text-align: center;
+    }
+
+    .cec-mobile-lang {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--font-euro);
+        font-weight: 700;
+        font-size: 12px;
+    }
+
+    .cec-mobile-card {
+        width: 100%;
+        max-width: 340px;
+    }
+
+    .cec-mobile-repo-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+        padding: 14px 20px;
+        border-radius: 13px;
+        background-color: #ffffff;
+        color: #131313;
+        font-family: var(--font-fixel);
+        font-weight: 700;
+        font-size: 15px;
+        text-decoration: none;
+        transition: background-color 0.2s ease;
+    }
+
+    .cec-mobile-repo-btn img {
+        width: 20px;
+        height: 20px;
+        filter: invert(1);
+    }
+
+    .cec-mobile-repo-btn:active {
+        background-color: var(--accent-lime);
+    }
+}
+
+/* =========================================================
+   3. BELOW-THE-FOLD EDITORIAL SECTIONS (Full-width aligned)
+   ========================================================= */
+.cec-container {
+    width: 100%;
+    padding-left: max(24px, calc(var(--hero-x) + 96 * var(--u)));
+    padding-right: max(24px, calc(var(--hero-x) + 96 * var(--u)));
+}
+
+/* Full-width edge-aligned footer matching edge-to-edge navbar (48u side margins) */
+.cec-footer-inner {
+    width: 100%;
+    padding-left: max(24px, calc(48 * var(--u)));
+    padding-right: max(24px, calc(48 * var(--u)));
+}
+
+/* Ecosystem ESU / AFUS cards with B&W blurred + noisy photo backdrop */
+.eco-card {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.eco-card-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.eco-card-bg-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(100%) blur(1.5px) brightness(0.45) contrast(1.08);
+    transform: scale(1.08);
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+}
+
+.eco-card:hover .eco-card-bg-img {
+    transform: scale(1.11);
+    filter: grayscale(100%) blur(4.5px) brightness(0.54) contrast(1.08);
+}
+
+/* Dark readability vignette over photo */
+.eco-card-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+        135deg,
+        rgba(19, 19, 19, 0.72) 0%,
+        rgba(19, 19, 19, 0.48) 55%,
+        rgba(19, 19, 19, 0.78) 100%
+    );
+}
+
+/* Subtle film grain strictly over the card photo backdrop */
+.eco-card-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background-image: url('../assets/noise.png');
+    background-repeat: repeat;
+    background-size: 240px auto;
+    opacity: 0.65;
+}
+
+.editorial-panel {
+    background-color: var(--bg-bar);
+    border: 1px solid var(--border-subtle);
+    border-radius: 18px;
+    transition: border-color 0.22s ease;
+}
+
+.editorial-panel:hover {
+    border-color: rgba(255, 255, 255, 0.45);
+}
+
+@keyframes panelHighlightPulse {
+    0% {
+        border-color: var(--accent-lime);
+        box-shadow: 0 0 0 2px var(--accent-lime), 0 0 36px -6px rgba(189, 245, 121, 0.45);
+    }
+    65% {
+        border-color: var(--accent-lime);
+        box-shadow: 0 0 0 1px var(--accent-lime), 0 0 22px -8px rgba(189, 245, 121, 0.25);
+    }
+    100% {
+        border-color: var(--border-subtle);
+        box-shadow: none;
+    }
+}
+
+.editorial-panel.is-highlighted {
+    animation: panelHighlightPulse 1.8s ease-out forwards;
+}
+
+.editorial-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 13px;
+    border: 1px solid rgba(255, 255, 255, 0.38);
+    background-color: transparent;
+    color: #ffffff;
+    font-family: var(--font-fixel);
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.editorial-btn:hover {
+    background-color: #ffffff;
+    color: #131313;
+    border-color: #ffffff;
+}
+
+.editorial-btn--lime {
+    border-color: var(--accent-lime);
+    color: var(--accent-lime);
+}
+
+.editorial-btn--lime:hover {
+    background-color: var(--accent-lime);
+    color: #131313;
+}
+
+.filter-btn {
+    position: relative;
+    cursor: pointer;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    color: var(--text-muted);
+    transition: all 0.2s ease;
+}
+
+.filter-btn:hover {
+    color: #ffffff;
+}
+
+.filter-btn.is-active {
+    background-color: var(--accent-lime);
+    color: #131313;
+    font-weight: 700;
+}
+
+.font-euro {
+    font-family: var(--font-euro);
+}
+
+html[lang="uk"] h2.font-euro {
+    font-family: var(--font-fixel);
+}
+
+.font-fixel {
+    font-family: var(--font-fixel);
+}
+
+.json-key  { color: #ffffff; }
+.json-str  { color: #bdf579; }
+.json-num  { color: #d4d4d8; }
+.json-bool { color: #f4f4f5; font-weight: 600; }
+.json-null { color: #737373; font-style: italic; }
+
+.code-scroll::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+}
+
+.code-scroll::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 99px;
+}
+
+.code-scroll::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.22);
+    border-radius: 99px;
+}
+
+.code-scroll::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-lime);
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent-lime);
+    outline-offset: 3px;
+}

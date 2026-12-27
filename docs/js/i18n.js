@@ -1,0 +1,152 @@
+/* =========================================================
+   CEC — Localization Dictionary (UA / EN)
+   Matches Figma design (default UA with #bdf579 active accent).
+   ========================================================= */
+
+window.CEC = window.CEC || {};
+
+window.CEC.I18N = {
+    ua: {
+        page_title: "CEC — cloxedy's Extended Core",
+        nav_content: "ТЕХНІКА",
+        nav_mods: "МОД-ПАКИ",
+        nav_install: "ВСТАНОВЛЕННЯ",
+
+        hero_subtitle_1: "Спеціальне доповнення до модифікацій від cloxedy на базі 112 Operator,",
+        hero_subtitle_2: "яке привносить у гру багато нових геймплейних можливостей та контенту.",
+        hero_mod_esu_sub: "Україна",
+        hero_mod_afus_sub: "Сполучені Штати",
+        hero_cta_download: "ЗАВАНТАЖИТИ",
+
+        hangar_eyebrow: "// КОНТЕНТ — 3D-АНГАР",
+        hangar_title: "Техніка та спецмеханіки",
+        hangar_hint: "Наведіть курсор для 3D-ефекту • Клікніть по картці, щоб переглянути ТТХ та JSON-конфіг ExtendedData/",
+        filter_all: "Усі",
+        filter_esu: "ESU (Україна)",
+        filter_afus: "AFUS (США)",
+        hangar_flip_all: "Обернути",
+        hangar_reset_all: "Назад",
+
+        card_flip_hint: "Клік → ТТХ і JSON",
+        card_flip_back: "← Повернути картку",
+        card_modules: "Модулі ядра",
+        card_dlc: "DLC",
+        card_copy: "Копіювати",
+        card_copied: "Скопійовано!",
+        card_status_ready: "ACTIVE v0.8.3",
+        card_status_planned: "PLAN v1.0",
+
+        eco_eyebrow: "// МОДИ — STEAM WORKSHOP",
+        eco_title: "Мод-паки екосистеми",
+        eco_sub: "Кожен мій мод має теку ExtendedData/, яка відповідає за конфігурацію додаткового контенту, що додається зі встановленням CEC. Кожна модифікація адаптована до відсутності ядра, тому в разі відсутності CEC ви отримаєте лише ванільний досвід гри без нових можливостей.",
+        eco_esu_desc: "Пак екстрених служб України, до якого входять Національна поліція, Державна служба з надзвичайних ситуацій, екстрена медична допомога та Національна гвардія.",
+        eco_afus_desc: `Пак Збройних сил Сполучених Штатів Америки, який чудово підходить для гри з офіційним доповненням <a href="https://store.steampowered.com/app/1570180/112_Operator_The_Last_Duty/" target="_blank" rel="noopener noreferrer" class="font-mono text-[#bdf579] underline decoration-[#bdf579]/45 underline-offset-4 hover:decoration-[#bdf579] transition-colors">The Last Duty</a>.`,
+        eco_btn_steam: "Встановити модифікацію",
+        eco_btn_afus: "Встановити модифікацію",
+
+        how_1_title: "Одне ядро для всіх модів",
+        how_1_desc: "CEC встановлюється один раз і одразу працює з усіма модами екосистеми. Техніка, баланс і озвучка підтягуються автоматично через Steam Workshop.",
+        how_2_title: "Миттєве перемикання",
+        how_2_desc: "Керуй модами у звичайному меню гри — ядро саме підхопить активні паки без перезапуску та ручної метушні з файлами.",
+        how_3_title: "Безпечно для базової гри",
+        how_3_desc: "Якщо прибрати CEC, самі моди й збереження не зламаються — просто працюватиме стандартний контент 112 Operator без розширених механік.",
+        how_4_title: "Захист від вильотів",
+        how_4_desc: "Якщо колись вийде мод під новішу версію CEC, гра не вилетить — несумісний пак тихо пропуститься, а в меню з’явиться підказка про оновлення.",
+
+        inst_eyebrow: "// ВСТАНОВЛЕННЯ",
+        inst_title: "Встановлення за 30 секунд",
+        inst_sub: "Готовий архів зі сторінки GitHub Releases вже містить налаштований BepInEx 5.4 та CEC.dll.",
+        step_1_title: "Завантаж архів з Releases",
+        step_1_desc: `Відкрий сторінку GitHub Releases та завантаж <code class="font-mono text-[#bdf579]">CEC_v1.0.zip</code> (BepInEx + ядро всередині).`,
+        step_2_title: "Відкрий папку гри",
+        step_2_desc: "У Steam натисни ПКМ по <strong>112 Operator</strong> → <em>Керування</em> → <em>Переглянути локальні файли</em>.",
+        step_3_title: "Розпакуй і підпишись",
+        step_3_desc: `Перетягни файли з архіву поруч із <code class="font-mono text-white">Operator 112.exe</code> та підпишись на ESU / AFUS у Workshop.`,
+        inst_tree_badge: "Структура v1.0",
+        inst_cta_releases: "Відкрити GitHub Releases →",
+        inst_note: "Файли .dll та BepInEx ніколи не завантажуються у Steam Workshop — лише офіційна сторінка GitHub Releases з відкритим вихідним кодом.",
+        inst_bepinex_note: "Усе необхідне вже є в одному моєму архіві, але якщо вам так спокійніше — можете завантажити BepInEx 5.4 окремо з офіційного репозиторію та додати CEC.dll вручну.",
+        inst_bepinex_link: "Офіційний BepInEx (GitHub)",
+        inst_compat_title: "Сумісність версій",
+        inst_compat_desc: `Ядро протестовано на версії гри <span class="text-white font-mono">1.17.4</span> (<span class="text-white font-mono">збірка 24203628</span>). Працездатність на інших версіях не гарантується.`,
+        inst_help_label: "Потрібна допомога?",
+        inst_help_sub: "Питання чи баги",
+        inst_help_btn: "Зв’язатися",
+
+        footer_disclaimer: "Неофіційна фанатська екосистема модів для 112 Operator (Jutsu Games). Не афілійовано з розробниками гри. Частина коду розроблена за участю ШІ-асистента.",
+        mobile_notice: "Повна версія сайту та встановлення модів для 112 Operator доступні на ПК.",
+        mobile_btn_repo: "Відкрити GitHub-репозиторій"
+    },
+
+    en: {
+        page_title: "CEC — cloxedy's Extended Core",
+        nav_content: "UNITS",
+        nav_mods: "MOD PACKS",
+        nav_install: "INSTALL",
+
+        hero_subtitle_1: "A special add-on for cloxedy's 112 Operator modifications,",
+        hero_subtitle_2: "bringing many new gameplay features and content to the game.",
+        hero_mod_esu_sub: "Ukraine",
+        hero_mod_afus_sub: "United States",
+        hero_cta_download: "DOWNLOAD",
+
+        hangar_eyebrow: "// CONTENT — 3D HANGAR",
+        hangar_title: "Units & Special Mechanics",
+        hangar_hint: "Hover for 3D effect • Click any card to inspect specs and ExtendedData/ JSON config",
+        filter_all: "All",
+        filter_esu: "ESU (Ukraine)",
+        filter_afus: "AFUS (USA)",
+        hangar_flip_all: "Flip All",
+        hangar_reset_all: "Reset All",
+
+        card_flip_hint: "Click → Specs & JSON",
+        card_flip_back: "← Flip Back",
+        card_modules: "Core Modules",
+        card_dlc: "DLC",
+        card_copy: "Copy",
+        card_copied: "Copied!",
+        card_status_ready: "ACTIVE v0.8.3",
+        card_status_planned: "PLAN v1.0",
+
+        eco_eyebrow: "// MODS — STEAM WORKSHOP",
+        eco_title: "Ecosystem Mod Packs",
+        eco_sub: "Each of my mods includes an ExtendedData/ folder that configures the extra content added when CEC is installed. Every mod is adapted to work without the core, so without CEC you will simply get the vanilla game experience without the new features.",
+        eco_esu_desc: "A pack of Ukrainian emergency services featuring the National Police, State Emergency Service, Emergency Medical Service, and National Guard.",
+        eco_afus_desc: `A pack of the Armed Forces of the United States that pairs great with the official <a href="https://store.steampowered.com/app/1570180/112_Operator_The_Last_Duty/" target="_blank" rel="noopener noreferrer" class="font-mono text-[#bdf579] underline decoration-[#bdf579]/45 underline-offset-4 hover:decoration-[#bdf579] transition-colors">The Last Duty</a> DLC.`,
+        eco_btn_steam: "Install Mod",
+        eco_btn_afus: "Install Mod",
+
+        how_1_title: "One Core for All Packs",
+        how_1_desc: "Install CEC once and it works across every pack in the ecosystem. Units, balance, and audio stay up to date automatically via Steam Workshop.",
+        how_2_title: "Toggle Mods Right In-Game",
+        how_2_desc: "Enable or disable packs in the regular game menu — the core picks up active mods automatically with no restart or manual file editing.",
+        how_3_title: "Safe Without the Core",
+        how_3_desc: "Even without CEC installed, your mods and saves stay intact — standard 112 Operator content keeps working normally without extended mechanics.",
+        how_4_title: "Crash-Free Version Guard",
+        how_4_desc: "If a future pack ever needs a newer CEC version, the game won't crash — incompatible packs safely skip and show a quick update prompt in-menu.",
+
+        inst_eyebrow: "// INSTALLATION",
+        inst_title: "30-Second Core Setup",
+        inst_sub: "The GitHub Releases archive already bundles pre-configured BepInEx 5.4 and CEC.dll.",
+        step_1_title: "Download from Releases",
+        step_1_desc: `Open GitHub Releases and download <code class="font-mono text-[#bdf579]">CEC_v1.0.zip</code> (BepInEx + core included).`,
+        step_2_title: "Open Game Folder",
+        step_2_desc: "In Steam, Right-Click <strong>112 Operator</strong> → <em>Manage</em> → <em>Browse local files</em>.",
+        step_3_title: "Extract & Subscribe",
+        step_3_desc: `Drop the archive contents next to <code class="font-mono text-white">Operator 112.exe</code> and subscribe to ESU / AFUS on Workshop.`,
+        inst_tree_badge: "v1.0 Structure",
+        inst_cta_releases: "Open GitHub Releases →",
+        inst_note: "DLL binaries and BepInEx are never uploaded to Steam Workshop — only via official GitHub Releases alongside open-source C# code.",
+        inst_bepinex_note: "Everything you need is already bundled in one archive, or — if that gives you more peace of mind — you can grab BepInEx 5.4 separately from its official repository and add CEC.dll manually.",
+        inst_bepinex_link: "Official BepInEx (GitHub)",
+        inst_compat_title: "Version Compatibility",
+        inst_compat_desc: `The core has been tested on game version <span class="text-white font-mono">1.17.4</span> (<span class="text-white font-mono">build 24203628</span>). Functionality on other versions is not guaranteed.`,
+        inst_help_label: "Need help?",
+        inst_help_sub: "Questions or bugs",
+        inst_help_btn: "Contact",
+
+        footer_disclaimer: "Unofficial fan-made modding ecosystem for 112 Operator (Jutsu Games). Not affiliated with the game developers. Parts of the codebase were developed with AI assistance.",
+        mobile_notice: "The full site and 112 Operator mod installation are designed for desktop PC.",
+        mobile_btn_repo: "Open GitHub Repository"
+    }
+};
