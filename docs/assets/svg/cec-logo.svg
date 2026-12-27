@@ -1,33 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
-    <linearGradient id="cecBg" x1="32" y1="0" x2="32" y2="64" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#241f0b"/>
-      <stop offset="50%" stop-color="#0d1118"/>
-      <stop offset="100%" stop-color="#081a30"/>
-    </linearGradient>
-    <linearGradient id="cecRim" x1="32" y1="2" x2="32" y2="62" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#fde047" stop-opacity="0.7"/>
-      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.25"/>
-      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.7"/>
-    </linearGradient>
-    <linearGradient id="cecArc" x1="18" y1="12" x2="46" y2="52" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#fde047"/>
-      <stop offset="48%" stop-color="#f8fafc"/>
-      <stop offset="100%" stop-color="#38bdf8"/>
-    </linearGradient>
-    <linearGradient id="cecGold" x1="20" y1="32" x2="54" y2="32" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#fef08a"/>
-      <stop offset="100%" stop-color="#eab308"/>
-    </linearGradient>
+    <filter id="neonGlow" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="4.8" result="glowWide"/>
+      <feColorMatrix in="glowWide" type="matrix"
+        values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.55 0" result="glowWideSoft"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="1.9" result="glowTight"/>
+      <feColorMatrix in="glowTight" type="matrix"
+        values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.85 0" result="glowTightSoft"/>
+      <feMerge>
+        <feMergeNode in="glowWideSoft"/>
+        <feMergeNode in="glowTightSoft"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
   </defs>
-  <!-- Liquid Glass Tile -->
-  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#cecBg)" stroke="url(#cecRim)" stroke-width="2"/>
-  <!-- Top specular meniscus -->
-  <path d="M14 5.5H50" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1.5" stroke-linecap="round"/>
-  <!-- Outer C-bracket -->
-  <path d="M46 14H23L13 24V40L23 50H46" stroke="url(#cecArc)" stroke-width="5.2" stroke-linecap="square" stroke-linejoin="miter"/>
-  <!-- Inner E-bar forming Ukrainian Є visual mark -->
-  <path d="M21 32H43" stroke="url(#cecGold)" stroke-width="5.2" stroke-linecap="square"/>
-  <!-- Accent terminal block -->
-  <rect x="46" y="29.4" width="6" height="5.2" fill="#fde047"/>
+
+  <!-- Dark rounded favicon tile (#131313 matching CEC navbar) -->
+  <rect x="0" y="0" width="64" height="64" rx="14" fill="#131313"/>
+
+  <!-- Exact Eurostile Extended Black 'C' glyph with hollow neon #bdf579 outline & glow -->
+  <path
+    d="M55 37.82Q55 45.27 52.28 47.72Q49.55 50.17 41.52 50.17L33.16 50.34L26.36 50.23Q15.53 50.23 12.42 47.4Q9.32 44.57 9.32 38.58L9 31.03Q9 22.19 11.59 18.06Q14.18 13.93 22.16 13.93L32.4 13.66Q36.88 13.66 39.79 13.75Q42.7 13.83 46.86 14.26Q51.01 14.69 52.79 17.9Q54.57 21.11 54.57 26.66H43.94Q43.94 24.18 42.73 23.34Q41.52 22.51 38.88 22.51L35.8 22.45H32.78L27.23 22.51Q22.27 22.51 21.16 24.34Q20.06 26.18 20.06 31.95Q20.06 37.88 21.35 39.66Q22.64 41.44 28.25 41.44L32.51 41.55L38.12 41.49Q41.41 41.49 42.81 40.57Q44.21 39.66 44.21 36.26H54.95Z"
+    fill="none"
+    stroke="#bdf579"
+    stroke-width="2.55"
+    stroke-linejoin="round"
+    filter="url(#neonGlow)"
+  />
 </svg>
