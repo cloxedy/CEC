@@ -1,20 +1,20 @@
 # CEC — cloxedy's Extended Core
 
-Modular core expansion for **cloxedy's** *112 Operator* Steam Workshop modifications (**ESU** & **AFUS**).
+A special add-on for **cloxedy's** *112 Operator* modifications, bringing many new gameplay features and content to the game.
 
-- **Landing Hub & 3D Hangar:** https://cloxedy.github.io/CEC/
+- **Website & Preview Cards:** https://cloxedy.github.io/CEC/
 - **Downloads (Releases):** https://github.com/cloxedy/CEC/releases
 
-> **Status:** The landing hub (`docs/`) is live on GitHub Pages. The C# core source code (`Core/`) and `v1.0` release archive are in preparation and will be published here upon release.
+> **Status:** The website (`docs/`) is live on GitHub Pages. The C# core source code (`Core/`) and `v1.0` release archive are in preparation and will be published here upon release.
 
 ---
 
 ## Ecosystem Mod Packs
 
-- **ESU** (*Emergency Services of Ukraine*) — Ukrainian emergency services & air support pack for Steam Workshop.
-- **AFUS** (*Armed Forces of the United States*) — U.S. Armed Forces pack tailored for *The Last Duty* DLC.
+Each of my mods includes an `ExtendedData/` folder that configures the extra content added when CEC is installed. Every mod is adapted to work without the core, so without CEC you will simply get the vanilla game experience without the new features.
 
-Every mod pack ships with an `ExtendedData/` folder and remains safe without CEC installed (standard vanilla *112 Operator* gameplay continues to work normally).
+- **Emergency Services of Ukraine (ESU)** — A pack of Ukrainian emergency services featuring the National Police, State Emergency Service, Emergency Medical Service, and National Guard.
+- **Armed Forces of United States (AFUS)** — A pack of the Armed Forces of the United States that pairs great with the official [The Last Duty](https://store.steampowered.com/app/1570180/112_Operator_The_Last_Duty/) DLC.
 
 ---
 

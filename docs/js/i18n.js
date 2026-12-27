@@ -18,9 +18,9 @@ window.CEC.I18N = {
         hero_mod_afus_sub: "Сполучені Штати",
         hero_cta_download: "ЗАВАНТАЖИТИ",
 
-        hangar_eyebrow: "// КОНТЕНТ — 3D-АНГАР",
+        hangar_eyebrow: "// ТЕХНІКА — КАРТКИ ПЕРЕДПЕРЕГЛЯДУ",
         hangar_title: "Техніка та спецмеханіки",
-        hangar_hint: "Наведіть курсор для 3D-ефекту • Клікніть по картці, щоб переглянути ТТХ та JSON-конфіг ExtendedData/",
+        hangar_hint: "Клікніть по картці, щоб переглянути ТТХ та JSON-конфіг ExtendedData/",
         filter_all: "Усі",
         filter_esu: "ESU (Україна)",
         filter_afus: "AFUS (США)",
@@ -90,9 +90,9 @@ window.CEC.I18N = {
         hero_mod_afus_sub: "United States",
         hero_cta_download: "DOWNLOAD",
 
-        hangar_eyebrow: "// CONTENT — 3D HANGAR",
+        hangar_eyebrow: "// UNITS — PREVIEW CARDS",
         hangar_title: "Units & Special Mechanics",
-        hangar_hint: "Hover for 3D effect • Click any card to inspect specs and ExtendedData/ JSON config",
+        hangar_hint: "Click any card to inspect specs and ExtendedData/ JSON config",
         filter_all: "All",
         filter_esu: "ESU (Ukraine)",
         filter_afus: "AFUS (USA)",
