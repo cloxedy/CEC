@@ -13,8 +13,8 @@ A special add-on for **cloxedy's** *112 Operator* modifications, bringing many n
 
 Each of my mods includes an `ExtendedData/` folder that configures the extra content added when CEC is installed. Every mod is adapted to work without the core, so without CEC you will simply get the vanilla game experience without the new features.
 
-- **Emergency Services of Ukraine (ESU)** — A pack of Ukrainian emergency services featuring the National Police, State Emergency Service, Emergency Medical Service, and National Guard.
-- **Armed Forces of United States (AFUS)** — A pack of the Armed Forces of the United States that pairs great with the official [The Last Duty](https://store.steampowered.com/app/1570180/112_Operator_The_Last_Duty/) DLC.
+- **Emergency Services of Ukraine ([ESU](https://steamcommunity.com/sharedfiles/filedetails/?id=3421962474))** — A pack of Ukrainian emergency services featuring the National Police, State Emergency Service, Emergency Medical Service, and National Guard.
+- **Armed Forces of United States ([AFUS](https://steamcommunity.com/sharedfiles/filedetails/?id=3751530079))** — A pack of the Armed Forces of the United States that pairs great with the official [The Last Duty](https://store.steampowered.com/app/1570180/112_Operator_The_Last_Duty/) DLC.
 
 ---
 
