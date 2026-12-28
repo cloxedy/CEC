@@ -1,0 +1,236 @@
+# Pages CMS (https://pagescms.org) — Test Configuration for CEC Site
+# Edit mechanics & preview cards directly via GitHub OAuth (no backend, no tokens in site JS).
+
+media:
+  - name: mechanics_media
+    label: Фото-примеры механик
+    input: docs/assets/mechanics
+    output: assets/mechanics
+    categories: [image]
+    extensions: [jpg, jpeg, png, webp, gif]
+  - name: units_media
+    label: Иконки техники
+    input: docs/assets/units
+    output: assets/units
+    categories: [image]
+    extensions: [png, jpg, webp]
+
+content:
+  - name: mechanics
+    label: Механики модов (ESU / AFUS / Общие)
+    type: file
+    path: docs/data/mechanics.json
+    format: json
+    fields:
+      - name: esu
+        label: Механики ESU (Украина)
+        type: object
+        list: true
+        fields:
+          - name: id
+            label: ID (латиница, для имени файла)
+            type: string
+            required: true
+          - name: title_ua
+            label: Заголовок (UA)
+            type: string
+            required: true
+          - name: title_en
+            label: Title (EN)
+            type: string
+            required: true
+          - name: desc_ua
+            label: Подробное описание (UA)
+            type: text
+          - name: desc_en
+            label: Full description (EN)
+            type: text
+          - name: photo
+            label: Фото-пример (скриншот / GIF)
+            type: image
+            options:
+              media: mechanics_media
+
+      - name: afus
+        label: Механики AFUS (США)
+        type: object
+        list: true
+        fields:
+          - name: id
+            label: ID
+            type: string
+            required: true
+          - name: title_ua
+            label: Заголовок (UA)
+            type: string
+            required: true
+          - name: title_en
+            label: Title (EN)
+            type: string
+            required: true
+          - name: desc_ua
+            label: Подробное описание (UA)
+            type: text
+          - name: desc_en
+            label: Full description (EN)
+            type: text
+          - name: photo
+            label: Фото-пример (скриншот / GIF)
+            type: image
+            options:
+              media: mechanics_media
+
+      - name: shared
+        label: Общие механики CEC (для обоих модов)
+        type: object
+        list: true
+        fields:
+          - name: id
+            label: ID
+            type: string
+            required: true
+          - name: title_ua
+            label: Заголовок (UA)
+            type: string
+            required: true
+          - name: title_en
+            label: Title (EN)
+            type: string
+            required: true
+          - name: desc_ua
+            label: Подробное описание (UA)
+            type: text
+          - name: desc_en
+            label: Full description (EN)
+            type: text
+          - name: photo
+            label: Фото-пример (скриншот / GIF)
+            type: image
+            options:
+              media: mechanics_media
+
+  - name: units
+    label: Карточки техники (Контент)
+    type: file
+    path: docs/data/units.json
+    format: json
+    fields:
+      - name: units
+        label: Список техники
+        type: object
+        list: true
+        fields:
+          - name: id
+            label: Unit ID
+            type: string
+            required: true
+          - name: faction
+            label: Мод-пак
+            type: select
+            required: true
+            options:
+              values:
+                - ESU
+                - AFUS
+          - name: status
+            label: Статус
+            type: select
+            required: true
+            options:
+              values:
+                - ready
+                - planned
+          - name: name
+            label: Название
+            type: object
+            fields:
+              - name: ua
+                label: UA
+                type: string
+                required: true
+              - name: en
+                label: EN
+                type: string
+                required: true
+          - name: role
+            label: Роль
+            type: object
+            fields:
+              - name: ua
+                label: UA
+                type: string
+                required: true
+              - name: en
+                label: EN
+                type: string
+                required: true
+          - name: recommendedDlc
+            label: Рекомендуемое DLC (пусто если не нужно)
+            type: string
+          - name: specialTag
+            label: Спец-тег (например vehicleRules: combatOnly)
+            type: string
+          - name: sprite
+            label: Иконка юнита
+            type: image
+            options:
+              media: units_media
+          - name: artworkKey
+            label: Fallback SVG ключ
+            type: string
+          - name: configFile
+            label: Файл конфига
+            type: string
+          - name: modules
+            label: Модули ядра
+            type: string
+            list: true
+          - name: quickStats
+            label: Краткие ТТХ (4 карточки на лицевой)
+            type: object
+            fields:
+              - name: ua
+                label: UA
+                type: object
+                list: true
+                fields:
+                  - name: label
+                    type: string
+                  - name: val
+                    type: string
+              - name: en
+                label: EN
+                type: object
+                list: true
+                fields:
+                  - name: label
+                    type: string
+                  - name: val
+                    type: string
+          - name: bars
+            label: Полосы характеристик (на обороте)
+            type: object
+            fields:
+              - name: ua
+                label: UA
+                type: object
+                list: true
+                fields:
+                  - name: label
+                    type: string
+                  - name: pct
+                    type: number
+              - name: en
+                label: EN
+                type: object
+                list: true
+                fields:
+                  - name: label
+                    type: string
+                  - name: pct
+                    type: number
+          - name: jsonSnippet
+            label: JSON-сниппет (ExtendedData)
+            type: code
+            options:
+              language: json

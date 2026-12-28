@@ -183,24 +183,19 @@
 
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
                 <!-- ESU Pack -->
-                <div id="mod-esu" class="editorial-panel eco-card p-6 sm:p-8 flex flex-col justify-between scroll-mt-24">
+                <div id="mod-esu" class="editorial-panel eco-card min-h-[320px] sm:min-h-[355px] p-6 sm:p-8 flex flex-col justify-between scroll-mt-24">
                     <div class="eco-card-bg" aria-hidden="true">
                         <img src="assets/mods/esu-bg.jpg" data-bg-base="assets/mods/esu-bg" alt="" class="eco-card-bg-img">
                     </div>
                     <div class="relative z-10">
                         <div class="flex items-center justify-between gap-4 mb-4 flex-wrap">
                             <span class="font-mono text-xs px-2.5 py-1 rounded bg-white/15 text-white border border-white/40">1.3 «Heroes of the Skies» Update</span>
-                            <span class="font-mono text-xs text-[#979797]">minEngineVersion: 1.0.0</span>
+                            <span class="font-mono text-xs text-[#979797]" data-i18n="eco_req_cec">Потрібен CEC v1.0+</span>
                         </div>
                         <h3 class="font-fixel font-bold text-2xl sm:text-3xl text-white mb-2.5">Emergency Services of Ukraine</h3>
-                        <p class="text-sm text-neutral-300 leading-relaxed mb-5" data-i18n="eco_esu_desc">
+                        <p class="text-sm text-neutral-300 leading-relaxed mb-7" data-i18n="eco_esu_desc">
                             Пак екстрених служб України, до якого входять Національна поліція, Державна служба з надзвичайних ситуацій, екстрена медична допомога та Національна гвардія.
                         </p>
-                        <div class="flex flex-wrap gap-2 mb-7 font-mono text-[11px]">
-                            <span class="px-2.5 py-1 rounded bg-[#191919]/80 border border-white/15 text-[#bdf579]">airSupport</span>
-                            <span class="px-2.5 py-1 rounded bg-[#191919]/80 border border-white/15 text-[#bdf579]">audioEvents</span>
-                            <span class="px-2.5 py-1 rounded bg-[#191919]/80 border border-white/15 text-white">An-32P / Su-25</span>
-                        </div>
                     </div>
                     <div class="relative z-10">
                         <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3421962474" target="_blank" rel="noopener noreferrer"
@@ -212,25 +207,19 @@
                 </div>
 
                 <!-- AFUS Pack -->
-                <div id="mod-afus" class="editorial-panel eco-card p-6 sm:p-8 flex flex-col justify-between scroll-mt-24">
+                <div id="mod-afus" class="editorial-panel eco-card min-h-[320px] sm:min-h-[355px] p-6 sm:p-8 flex flex-col justify-between scroll-mt-24">
                     <div class="eco-card-bg" aria-hidden="true">
                         <img src="assets/mods/afus-bg.jpg" data-bg-base="assets/mods/afus-bg" alt="" class="eco-card-bg-img">
                     </div>
                     <div class="relative z-10">
                         <div class="flex items-center justify-between gap-4 mb-4 flex-wrap">
                             <span class="font-mono text-xs px-2.5 py-1 rounded bg-white/10 text-white border border-white/25">1.3 «Rain of Lead» Update</span>
-                            <span class="font-mono text-xs text-[#979797]">minEngineVersion: 1.0.0</span>
+                            <span class="font-mono text-xs text-[#979797]" data-i18n="eco_req_cec">Потрібен CEC v1.0+</span>
                         </div>
                         <h3 class="font-fixel font-bold text-2xl sm:text-3xl text-white mb-2.5">Armed Forces of United States</h3>
-                        <p class="text-sm text-neutral-300 leading-relaxed mb-5" data-i18n="eco_afus_desc">
+                        <p class="text-sm text-neutral-300 leading-relaxed mb-7" data-i18n="eco_afus_desc">
                             Пак Збройних сил Сполучених Штатів Америки, який чудово підходить для гри з офіційним доповненням <a href="https://store.steampowered.com/app/1570180/112_Operator_The_Last_Duty/" target="_blank" rel="noopener noreferrer" class="font-mono text-[#bdf579] underline decoration-[#bdf579]/45 underline-offset-4 hover:decoration-[#bdf579] transition-colors">The Last Duty</a>.
                         </p>
-                        <div class="flex flex-wrap gap-2 mb-7 font-mono text-[11px]">
-                            <span class="px-2.5 py-1 rounded bg-[#191919]/80 border border-white/15 text-[#bdf579]">airSupport</span>
-                            <span class="px-2.5 py-1 rounded bg-[#191919]/80 border border-white/15 text-[#bdf579]">vehicleRules</span>
-                            <span class="px-2.5 py-1 rounded bg-[#191919]/80 border border-white/15 text-[#bdf579]">audioEvents</span>
-                            <span class="px-2.5 py-1 rounded bg-[#191919]/80 border border-white/15 text-white">F-16C / A-10C / AH-64 / M1A1</span>
-                        </div>
                     </div>
                     <div class="relative z-10">
                         <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3751530079" target="_blank" rel="noopener noreferrer"
@@ -238,6 +227,61 @@
                             <span data-i18n="eco_btn_afus">Встановити модифікацію</span>
                             <span>→</span>
                         </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Unified Wide Expandable Mod Mechanics Window -->
+            <div class="eco-mechanics-box mb-8">
+                <div class="eco-mechanics-bg" aria-hidden="true">
+                    <canvas id="cec-eco-lines" class="eco-mechanics-canvas"></canvas>
+                </div>
+
+                <!-- Wide-interval 50% white dashed hover border (scales seamlessly as box expands) -->
+                <svg class="eco-hover-border" aria-hidden="true">
+                    <rect x="0.5" y="0.5" width="calc(100% - 1px)" height="calc(100% - 1px)" fill="none" stroke="rgba(255, 255, 255, 0.5)" stroke-width="1" stroke-dasharray="18 14"/>
+                </svg>
+
+                <!-- Corner architectural ticks -->
+                <span class="eco-corner eco-corner--tl" aria-hidden="true"></span>
+                <span class="eco-corner eco-corner--tr" aria-hidden="true"></span>
+                <span class="eco-corner eco-corner--bl" aria-hidden="true"></span>
+                <span class="eco-corner eco-corner--br" aria-hidden="true"></span>
+
+                <div class="relative z-10">
+                    <!-- Top 2 Columns: Unique mechanics aligned under ESU (left) and AFUS (right), loaded from data/mechanics.json -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2">
+                        <!-- ESU Unique Mechanics -->
+                        <div class="p-6 sm:p-8 lg:border-r lg:border-dashed lg:border-white/15">
+                            <div class="font-mono text-[10.5px] uppercase tracking-widest text-neutral-400 mb-1.5" data-i18n="mech_esu_eyebrow">ESU // УКРАЇНА</div>
+                            <h3 class="font-fixel font-bold text-lg sm:text-xl text-white tracking-wide uppercase mb-4" data-i18n="mech_esu_title">Реалізовані механіки у ESU</h3>
+                            <ul id="eco-mech-esu" class="eco-mech-list">
+                                <!-- Injected from docs/data/mechanics.json -->
+                            </ul>
+                        </div>
+
+                        <!-- AFUS Unique Mechanics -->
+                        <div class="p-6 sm:p-8 border-t border-dashed border-white/15 lg:border-t-0">
+                            <div class="font-mono text-[10.5px] uppercase tracking-widest text-neutral-400 mb-1.5" data-i18n="mech_afus_eyebrow">AFUS // США</div>
+                            <h3 class="font-fixel font-bold text-lg sm:text-xl text-white tracking-wide uppercase mb-4" data-i18n="mech_afus_title">Реалізовані механіки у AFUS</h3>
+                            <ul id="eco-mech-afus" class="eco-mech-list">
+                                <!-- Injected from docs/data/mechanics.json -->
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Shared Mechanics Band -->
+                    <div class="px-6 py-5 sm:px-8 sm:py-6 border-t border-dashed border-white/15 bg-[#131313]/55">
+                        <div class="flex items-center justify-between gap-3 mb-3.5 flex-wrap">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-1.5 h-1.5 bg-[#bdf579]"></span>
+                                <h4 class="font-mono text-xs uppercase tracking-widest text-white font-semibold" data-i18n="mech_shared_title">Спільні механіки ядра CEC для обох модів</h4>
+                            </div>
+                            <span class="font-mono text-[10px] text-neutral-500" data-i18n="mech_expand_hint">Клікніть по пункту, щоб розгорнути опис і приклад</span>
+                        </div>
+                        <div id="eco-mech-shared" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 items-start">
+                            <!-- Injected from docs/data/mechanics.json -->
+                        </div>
                     </div>
                 </div>
             </div>
@@ -438,12 +482,13 @@
     <!-- Modular Application Scripts -->
     <script defer src="js/hero-santa.js"></script>
     <script defer src="js/hero-snow.js"></script>
+    <script defer src="js/eco-lines.js?v=3"></script>
     <script defer src="js/diff-bar.js"></script>
     <script defer src="js/refract-shader.js"></script>
-    <script defer src="js/i18n.js"></script>
+    <script defer src="js/i18n.js?v=3"></script>
     <script defer src="js/artworks.js"></script>
     <script defer src="js/units.js"></script>
     <script defer src="js/cards-3d.js"></script>
-    <script defer src="js/app.js"></script>
+    <script defer src="js/app.js?v=3"></script>
 </body>
 </html>

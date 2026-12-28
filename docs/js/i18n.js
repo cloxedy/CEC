@@ -43,6 +43,15 @@ window.CEC.I18N = {
         eco_afus_desc: `Пак Збройних сил Сполучених Штатів Америки, який чудово підходить для гри з офіційним доповненням <a href="https://store.steampowered.com/app/1570180/112_Operator_The_Last_Duty/" target="_blank" rel="noopener noreferrer" class="font-mono text-[#bdf579] underline decoration-[#bdf579]/45 underline-offset-4 hover:decoration-[#bdf579] transition-colors">The Last Duty</a>.`,
         eco_btn_steam: "Встановити модифікацію",
         eco_btn_afus: "Встановити модифікацію",
+        eco_req_cec: "Потрібен CEC v1.0+",
+
+        mech_esu_eyebrow: "ESU // УКРАЇНА",
+        mech_esu_title: "Реалізовані механіки у ESU",
+        mech_afus_eyebrow: "AFUS // США",
+        mech_afus_title: "Реалізовані механіки у AFUS",
+        mech_shared_title: "Спільні механіки ядра CEC для обох модів",
+        mech_expand_hint: "Клікніть по пункту, щоб розгорнути опис і приклад",
+        mech_photo_badge: "Фото-приклад",
 
         how_1_title: "Одне ядро для всіх модів",
         how_1_desc: "CEC встановлюється один раз і одразу працює з усіма модами екосистеми. Техніка, баланс і озвучка підтягуються автоматично через Steam Workshop.",
@@ -115,6 +124,15 @@ window.CEC.I18N = {
         eco_afus_desc: `A pack of the Armed Forces of the United States that pairs great with the official <a href="https://store.steampowered.com/app/1570180/112_Operator_The_Last_Duty/" target="_blank" rel="noopener noreferrer" class="font-mono text-[#bdf579] underline decoration-[#bdf579]/45 underline-offset-4 hover:decoration-[#bdf579] transition-colors">The Last Duty</a> DLC.`,
         eco_btn_steam: "Install Mod",
         eco_btn_afus: "Install Mod",
+        eco_req_cec: "Requires CEC v1.0+",
+
+        mech_esu_eyebrow: "ESU // UKRAINE",
+        mech_esu_title: "Implemented Mechanics in ESU",
+        mech_afus_eyebrow: "AFUS // USA",
+        mech_afus_title: "Implemented Mechanics in AFUS",
+        mech_shared_title: "Shared CEC Core Mechanics for Both Mods",
+        mech_expand_hint: "Click any item to expand details & preview",
+        mech_photo_badge: "Photo Preview",
 
         how_1_title: "One Core for All Packs",
         how_1_desc: "Install CEC once and it works across every pack in the ecosystem. Units, balance, and audio stay up to date automatically via Steam Workshop.",
