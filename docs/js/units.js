@@ -209,13 +209,13 @@ window.CEC.UNITS = [
         configFile: "ExtendedData/vehicleRules.json",
         quickStats: {
             ua: [
-                { label: "Режим", val: "combatOnly" },
+                { label: "Режим", val: "Лише бій" },
                 { label: "Ескалація", val: "Автозняття" },
                 { label: "Броня", val: "Важка" },
                 { label: "Проти орд", val: "2.2× DMG" }
             ],
             en: [
-                { label: "Rule", val: "combatOnly" },
+                { label: "Rule", val: "Combat only" },
                 { label: "Escalation", val: "Auto-Unlock" },
                 { label: "Armor", val: "Heavy" },
                 { label: "Anti-Horde", val: "2.2× DMG" }
@@ -257,13 +257,13 @@ window.CEC.UNITS = [
         quickStats: {
             ua: [
                 { label: "Швидкість", val: "290 км/год" },
-                { label: "Режим", val: "combatOnly" },
+                { label: "Режим", val: "Лише бій" },
                 { label: "Озброєння", val: "30 мм + AGM-114" },
                 { label: "Проти орд", val: "2.0× DMG" }
             ],
             en: [
                 { label: "Speed", val: "290 km/h" },
-                { label: "Rule", val: "combatOnly" },
+                { label: "Rule", val: "Combat only" },
                 { label: "Armament", val: "30mm + AGM-114" },
                 { label: "Anti-Horde", val: "2.0× DMG" }
             ]

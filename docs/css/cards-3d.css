@@ -6,7 +6,7 @@
 
 .card-scene {
     perspective: 1350px;
-    height: 492px;
+    height: 356px;
     width: 100%;
     cursor: pointer;
     user-select: none;
@@ -46,7 +46,7 @@
 .card-face {
     position: absolute;
     inset: 0;
-    border-radius: 18px;
+    border-radius: 4px;
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
     transform-style: preserve-3d;
@@ -203,11 +203,31 @@
     opacity: calc(var(--glare-opacity, 0) * 0.25);
 }
 
-/* Unit Artwork Stage */
+.card-front {
+    display: grid;
+    grid-template-rows: 66px 192px minmax(0, 1fr);
+    row-gap: 12px;
+    padding: 20px;
+}
+
+.card-front-header {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.card-front-bottom {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 0;
+}
+
+/* Unit Artwork Stage — locked identical height & Y-position across all cards */
 .unit-stage {
     position: relative;
-    height: 176px;
-    border-radius: 13px;
+    height: 192px;
+    margin: 0;
+    border-radius: 3px;
     background-color: #191919;
     border: 1px solid rgba(217, 217, 217, 0.2);
     overflow: hidden;
@@ -224,7 +244,7 @@
 .unit-sprite-img {
     position: relative;
     z-index: 5;
-    max-height: 148px;
+    max-height: 158px;
     height: auto;
     width: auto;
     max-width: 92%;
@@ -246,9 +266,36 @@
 }
 
 .stat-chip {
-    background-color: #191919;
-    border: 1px solid rgba(217, 217, 217, 0.16);
-    border-radius: 10px;
+    background-color: #171717;
+    border: 1px solid rgba(217, 217, 217, 0.14);
+    border-radius: 3px;
+}
+
+.card-flip-cue {
+    color: #707070;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.card-scene:hover .card-flip-cue {
+    color: #bdf579;
+}
+
+.card-back-divider {
+    background-image: repeating-linear-gradient(
+        to right,
+        rgba(255, 255, 255, 0.15) 0 8px,
+        transparent 8px 16px
+    );
+    background-size: 100% 1px;
+    background-repeat: no-repeat;
+}
+
+.card-back-divider--bottom {
+    background-position: bottom;
+}
+
+.card-back-divider--top {
+    background-position: top;
 }
 
 /* Animated Stat Bars */

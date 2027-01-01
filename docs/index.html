@@ -9,20 +9,22 @@
 
     <!-- Preload Exact Bundled Figma Fonts -->
     <link rel="preload" href="assets/fonts/EurostileExtendedBlack.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/FixelDisplay-Light.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/FixelDisplay-Regular.otf" as="font" type="font/otf" crossorigin>
+    <link rel="preload" href="assets/fonts/FixelDisplay-Medium.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/FixelDisplay-Bold.otf" as="font" type="font/otf" crossorigin>
 
-    <!-- Monospace Font for JSON & Code -->
+    <!-- Unbounded, Roboto Mono & JetBrains Mono Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Roboto+Mono:wght@300;400&family=Unbounded:wght@700&display=swap" rel="stylesheet">
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
 
     <!-- Modular Stylesheets -->
-    <link rel="stylesheet" href="css/main.css">
-    <link rel="stylesheet" href="css/cards-3d.css">
+    <link rel="stylesheet" href="css/main.css?v=24">
+    <link rel="stylesheet" href="css/cards-3d.css?v=4">
 </head>
 <body class="antialiased selection:bg-[#bdf579]/30 selection:text-[#bdf579]">
 
@@ -33,6 +35,29 @@
             <filter id="figmaFineTexture" x="-8%" y="-8%" width="116%" height="116%">
                 <feTurbulence type="fractalNoise" baseFrequency="0.52" numOctaves="3" seed="11" result="fineNoise"/>
                 <feDisplacementMap in="SourceGraphic" in2="fineNoise" scale="4.8" xChannelSelector="R" yChannelSelector="G"/>
+            </filter>
+
+            <!-- Photoshop-style 2-duplicate directional Motion Blur strictly to the RIGHT (0° rightward smear) -->
+            <filter id="cecMotionRight" x="-3%" y="-25%" width="148%" height="150%" color-interpolation-filters="sRGB">
+                <!-- Duplicate 1: subtle dense rightward motion blur (+6px offset, 3.8px X-sigma) -->
+                <feOffset in="SourceGraphic" dx="6" dy="0" result="off1"/>
+                <feGaussianBlur in="off1" stdDeviation="3.8 0.25" result="blur1"/>
+                <feComponentTransfer in="blur1" result="trail1">
+                    <feFuncA type="linear" slope="0.30"/>
+                </feComponentTransfer>
+
+                <!-- Duplicate 2: subtle extended rightward suction tail (+14.5px offset, 7.2px X-sigma) -->
+                <feOffset in="SourceGraphic" dx="14.5" dy="0" result="off2"/>
+                <feGaussianBlur in="off2" stdDeviation="7.2 0.35" result="blur2"/>
+                <feComponentTransfer in="blur2" result="trail2">
+                    <feFuncA type="linear" slope="0.17"/>
+                </feComponentTransfer>
+
+                <feMerge>
+                    <feMergeNode in="trail2"/>
+                    <feMergeNode in="trail1"/>
+                    <feMergeNode in="SourceGraphic"/>
+                </feMerge>
             </filter>
         </defs>
     </svg>
@@ -45,7 +70,7 @@
 
             <!-- Center Navigation (x=573..866) -->
             <nav class="figma-nav" aria-label="Primary">
-                <a href="#hangar" data-i18n="nav_content">ТЕХНІКА</a>
+                <a href="#about-cec" data-i18n="nav_content">ПРО ЯДРО</a>
                 <a href="#ecosystem" data-i18n="nav_mods">МОД-ПАКИ</a>
                 <a href="#install" data-i18n="nav_install">ВСТАНОВЛЕННЯ</a>
             </nav>
@@ -137,51 +162,132 @@
         <canvas id="cec-hero-snow" class="figma-hero-snow" aria-hidden="true"></canvas>
     </section>
 
-    <!-- ==================== 3. CONTENT — 3D HANGAR ==================== -->
-    <section id="hangar" class="relative py-16 sm:py-20 border-b border-white/15 overflow-hidden">
+    <!-- ==================== 2.5. ABOUT CEC & FEATURES (Figma Node 43:261) ==================== -->
+    <section id="about-cec" class="about-cec-section relative border-b border-white/15 overflow-hidden">
         <div class="cec-container relative z-10">
 
-            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-                <div>
-                    <div class="font-mono text-xs uppercase tracking-widest text-[#bdf579] mb-2" data-i18n="hangar_eyebrow">// ТЕХНІКА — КАРТКИ ПЕРЕДПЕРЕГЛЯДУ</div>
-                    <h2 class="font-euro font-bold text-2xl sm:text-4xl text-white tracking-tight" data-i18n="hangar_title">Техніка та спецмеханіки</h2>
-                    <p class="text-sm text-[#979797] mt-2" data-i18n="hangar_hint">Клікніть по картці, щоб переглянути ТТХ та JSON-конфіг ExtendedData/</p>
-                </div>
-
-                <div class="flex flex-wrap lg:flex-nowrap items-center gap-2.5 shrink-0">
-                    <div class="inline-flex flex-wrap sm:flex-nowrap items-center p-1 rounded-xl bg-[#131313] border border-white/20" role="tablist" aria-label="Faction filter">
-                        <button type="button" id="filter-all" data-filter="all" role="tab" aria-selected="true"
-                                class="filter-btn is-active px-3 py-2 text-xs sm:text-sm font-semibold whitespace-nowrap">Усі (6)</button>
-                        <button type="button" id="filter-ESU" data-filter="ESU" role="tab" aria-selected="false"
-                                class="filter-btn px-3 py-2 text-xs sm:text-sm font-semibold whitespace-nowrap">ESU (Україна)</button>
-                        <button type="button" id="filter-AFUS" data-filter="AFUS" role="tab" aria-selected="false"
-                                class="filter-btn px-3 py-2 text-xs sm:text-sm font-semibold whitespace-nowrap">AFUS (США)</button>
-                    </div>
-
-                    <button type="button" id="flip-all-btn" class="editorial-btn font-mono text-xs py-2.5 whitespace-nowrap shrink-0">
-                        <span data-flip-label>Обернути</span>
-                    </button>
-                </div>
+            <!-- Eyebrow (43:255 DotsNine + 39:64 Text) -->
+            <div class="about-eyebrow">
+                <img src="assets/figma/dots-nine.svg" alt="" width="16" height="16" class="about-eyebrow-icon">
+                <span class="about-eyebrow-text" data-i18n="about_eyebrow">ПРО ЯДРО ТА ОСОБЛИВОСТІ</span>
             </div>
 
-            <div id="hangar-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-                <!-- Injected by js/app.js -->
-            </div>
-        </div>
-    </section>
+            <!-- Main Heading (37:4: Unbounded Bold 24px + Eurostile Extended Bold 27px + rightward motion smear) -->
+            <h2 class="about-h2 cec-heading-smear">
+                <span data-i18n="about_title_prefix">ЩО ТАКЕ </span><span class="about-h2-cec">CEC</span>
+            </h2>
 
-    <!-- ==================== 4. MODS — STEAM WORKSHOP ECOSYSTEM ==================== -->
-    <section id="ecosystem" class="relative py-16 sm:py-20 border-b border-white/15 bg-[#151515] overflow-hidden">
-        <div class="cec-container relative z-10">
-            <div class="mb-10 max-w-2xl">
-                <div class="font-mono text-xs uppercase tracking-widest text-[#bdf579] mb-2" data-i18n="eco_eyebrow">// МОДИ — STEAM WORKSHOP</div>
-                <h2 class="font-euro font-bold text-2xl sm:text-4xl text-white tracking-tight" data-i18n="eco_title">Мод-паки екосистеми</h2>
-                <p class="text-sm text-[#979797] mt-2 leading-relaxed" data-i18n="eco_sub">
-                    Кожен мій мод має теку ExtendedData/, яка відповідає за конфігурацію додаткового контенту, що додається зі встановленням CEC. Кожна модифікація адаптована до відсутності ядра, тому в разі відсутності CEC ви отримаєте лише ванільний досвід гри без нових можливостей.
+            <!-- Intro Copy (35:3: Fixel Display Light 14px) -->
+            <div class="about-copy">
+                <p class="about-p" data-i18n="about_intro_p1">
+                    <span class="cec-word">CEC</span><span class="about-dash"> — </span>це технічне ядро на базі <span class="text-[#bdf579]">BepInEx</span> для моїх модів у 112 Operator.<br>Звичайні мод-паки зі Steam Workshop обмежені лише конфігами та контентом, а CEC додає самі механіки: авіапідтримку, нову логіку техніки та кастомні звуки.
+                </p>
+                <p class="about-p about-p--spaced" data-i18n="about_intro_p2">
+                    Під час запуску гри ядро автоматично знаходить увімкнені мод-паки й підключає для них потрібні функції, не змінюючи оригінальні файли гри.
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+            <!-- Subheading 1 (39:187: Unbounded Bold 20px) -->
+            <h3 class="about-h3 about-h3--section" data-i18n="about_how_title">Як це працює на практиці</h3>
+
+            <!-- Practice Copy (39:61: Fixel Display Light 14px + Roboto Mono Light ExtendedData/) -->
+            <div class="about-copy about-copy--how">
+                <p class="about-p" data-i18n="about_how_p1">
+                    Кожен мій мод має теку <span class="about-mono-lime">ExtendedData/</span>, яка відповідає за конфігурацію додаткового контенту, що додається зі встановленням CEC.
+                </p>
+                <p class="about-p" data-i18n="about_how_p2">
+                    Кожна модифікація адаптована до відсутності ядра, тому в разі відсутності CEC ви отримаєте лише ванільний досвід гри без нових можливостей.
+                </p>
+            </div>
+
+            <!-- 4-Step Flow Row (aligned 1:1 to full width of .eco-mechanics-box; hovering highlights next step) -->
+            <div class="about-steps-row">
+                <div class="about-step-card about-step-card--1">
+                    <h4 class="about-step-title" data-i18n="about_step1_title">Встанови ядро</h4>
+                    <p class="about-step-desc" data-i18n="about_step1_desc">Просто перетягни всі файли з одного архіву до теки з грою, ніякої мороки.</p>
+                </div>
+
+                <span class="about-step-arrow" aria-hidden="true">
+                    <img src="assets/figma/caret-right.svg" alt="" width="16" height="16">
+                </span>
+
+                <div class="about-step-card about-step-card--2">
+                    <h4 class="about-step-title" data-i18n="about_step2_title">Підпишись на мод</h4>
+                    <p class="about-step-desc" data-i18n="about_step2_desc">Підпишись на будь-який мій мод у Steam Workshop із позначкою, яка вказує на підтримку CEC.</p>
+                </div>
+
+                <span class="about-step-arrow" aria-hidden="true">
+                    <img src="assets/figma/caret-right.svg" alt="" width="16" height="16">
+                </span>
+
+                <div class="about-step-card about-step-card--3">
+                    <h4 class="about-step-title" data-i18n="about_step3_title"><span class="cec-word">CEC</span> сам підхопить мод</h4>
+                    <p class="about-step-desc" data-i18n="about_step3_desc">Ядро автоматично виявить та активує весь новий контент, який додано до моду. Лише перевір, що мод увімкнений у грі.</p>
+                </div>
+
+                <span class="about-step-arrow" aria-hidden="true">
+                    <img src="assets/figma/caret-right.svg" alt="" width="16" height="16">
+                </span>
+
+                <div class="about-step-card about-step-card--4">
+                    <h4 class="about-step-title" data-i18n="about_step4_title">Насолоджуйся грою</h4>
+                    <p class="about-step-desc" data-i18n="about_step4_desc">Все готово, можеш занурюватися з головою в нові унікальні можливості, які додає CEC у парі з моїми модами!</p>
+                </div>
+            </div>
+
+            <!-- Subheading 2 Outside the Mechanics Window (39:199) -->
+            <h3 class="about-h3 about-h3--features">
+                <span data-i18n="about_feat_prefix">Особливості, які додає </span><span class="about-h3-cec">CEC</span>
+            </h3>
+
+            <!-- Content-Only CEC Mechanics Window (subtle 4px corners matching site panels, Display Pixels + Expandable Items) -->
+            <div class="eco-mechanics-box">
+                <div class="eco-mechanics-bg" aria-hidden="true">
+                    <canvas id="cec-eco-lines" class="eco-mechanics-canvas"></canvas>
+                </div>
+
+                <!-- Wide-interval 50% white dashed hover border with matching 4px corner radius -->
+                <svg class="eco-hover-border" aria-hidden="true">
+                    <rect x="0.5" y="0.5" width="calc(100% - 1px)" height="calc(100% - 1px)" rx="4" ry="4" fill="none" stroke="rgba(255, 255, 255, 0.5)" stroke-width="1" stroke-dasharray="18 14"/>
+                </svg>
+
+                <div class="relative z-10 p-6 sm:p-8">
+                    <div class="eco-mech-header flex flex-wrap items-center justify-between gap-3 pb-4 mb-3.5">
+                        <div class="eco-mech-filters" role="group" aria-label="Filter mechanics by mod">
+                            <button type="button" class="eco-mech-filter-btn is-active" data-mech-filter="all" aria-pressed="true" data-i18n="mech_filter_all">Усі</button>
+                            <button type="button" class="eco-mech-filter-btn" data-mech-filter="ESU" aria-pressed="false">ESU</button>
+                            <button type="button" class="eco-mech-filter-btn" data-mech-filter="AFUS" aria-pressed="false">AFUS</button>
+                        </div>
+                        <span class="font-mono text-[10.5px] text-neutral-500" data-i18n="mech_expand_hint">Клікніть по пункту, щоб розгорнути опис</span>
+                    </div>
+
+                    <ul id="eco-mech-list" class="eco-mech-list">
+                        <!-- Injected from js/mechanics.js -->
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== 3. MODS — STEAM WORKSHOP ECOSYSTEM ==================== -->
+    <section id="ecosystem" class="relative py-16 sm:py-20 border-b border-white/15 bg-[#151515] overflow-hidden">
+        <!-- Full-width Hover FX Canvas (strictly behind ESU & AFUS cards) -->
+        <canvas id="cec-eco-hover-fx" class="eco-hover-fx-canvas" aria-hidden="true"></canvas>
+
+        <div class="cec-container relative z-10">
+            <div class="mb-10 max-w-3xl">
+                <div class="about-eyebrow">
+                    <img src="assets/figma/dots-nine.svg" alt="" width="16" height="16" class="about-eyebrow-icon">
+                    <span class="about-eyebrow-text" data-i18n="eco_eyebrow">МОДИ — STEAM WORKSHOP</span>
+                </div>
+                <h2 class="font-unbounded font-bold text-2xl sm:text-[28px] leading-tight text-white tracking-tight cec-heading-smear" data-i18n="eco_title">Мод-паки екосистеми</h2>
+                <p class="text-sm text-[#979797] mt-3 leading-relaxed" data-i18n="eco_sub">
+                    Мої модифікації для 112 Operator у різних тематиках: від заміни ванільних юнітів під конкретну країну до історичних (і не дуже) сценаріїв та перенесення улюблених кіно- й ігрових франшиз, якими хочеться поділитися зі спільнотою. Усі моди працюють самостійно, але разом із CEC гра заграє зовсім іншими барвами.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-10">
                 <!-- ESU Pack -->
                 <div id="mod-esu" class="editorial-panel eco-card min-h-[320px] sm:min-h-[355px] p-6 sm:p-8 flex flex-col justify-between scroll-mt-24">
                     <div class="eco-card-bg" aria-hidden="true">
@@ -189,7 +295,7 @@
                     </div>
                     <div class="relative z-10">
                         <div class="flex items-center justify-between gap-4 mb-4 flex-wrap">
-                            <span class="font-mono text-xs px-2.5 py-1 rounded bg-white/15 text-white border border-white/40">1.3 «Heroes of the Skies» Update</span>
+                            <span class="font-mono text-xs px-2.5 py-1 rounded-[3px] bg-white/15 text-white border border-white/40">1.3 «Heroes of the Skies» Update</span>
                             <span class="font-mono text-xs text-[#979797]" data-i18n="eco_req_cec">Потрібен CEC v1.0+</span>
                         </div>
                         <h3 class="font-fixel font-bold text-2xl sm:text-3xl text-white mb-2.5">Emergency Services of Ukraine</h3>
@@ -197,12 +303,19 @@
                             Пак екстрених служб України, до якого входять Національна поліція, Державна служба з надзвичайних ситуацій, екстрена медична допомога та Національна гвардія.
                         </p>
                     </div>
-                    <div class="relative z-10">
+                    <div class="relative z-10 flex items-center justify-between gap-4 flex-wrap">
                         <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3421962474" target="_blank" rel="noopener noreferrer"
                            class="editorial-btn w-full sm:w-auto">
                             <span data-i18n="eco_btn_steam">Встановити модифікацію</span>
                             <span>→</span>
                         </a>
+                        <div class="eco-rating" title="Steam Workshop" aria-label="79 positive ratings">
+                            <svg class="eco-rating-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M7 10v12"/>
+                                <path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/>
+                            </svg>
+                            <span class="eco-rating-count">79</span>
+                        </div>
                     </div>
                 </div>
 
@@ -213,7 +326,7 @@
                     </div>
                     <div class="relative z-10">
                         <div class="flex items-center justify-between gap-4 mb-4 flex-wrap">
-                            <span class="font-mono text-xs px-2.5 py-1 rounded bg-white/10 text-white border border-white/25">1.3 «Rain of Lead» Update</span>
+                            <span class="font-mono text-xs px-2.5 py-1 rounded-[3px] bg-white/10 text-white border border-white/25">1.3 «Rain of Lead» Update</span>
                             <span class="font-mono text-xs text-[#979797]" data-i18n="eco_req_cec">Потрібен CEC v1.0+</span>
                         </div>
                         <h3 class="font-fixel font-bold text-2xl sm:text-3xl text-white mb-2.5">Armed Forces of United States</h3>
@@ -221,222 +334,238 @@
                             Пак Збройних сил Сполучених Штатів Америки, який чудово підходить для гри з офіційним доповненням <a href="https://store.steampowered.com/app/1570180/112_Operator_The_Last_Duty/" target="_blank" rel="noopener noreferrer" class="font-mono text-[#bdf579] underline decoration-[#bdf579]/45 underline-offset-4 hover:decoration-[#bdf579] transition-colors">The Last Duty</a>.
                         </p>
                     </div>
-                    <div class="relative z-10">
+                    <div class="relative z-10 flex items-center justify-between gap-4 flex-wrap">
                         <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3751530079" target="_blank" rel="noopener noreferrer"
                            class="editorial-btn w-full sm:w-auto">
                             <span data-i18n="eco_btn_afus">Встановити модифікацію</span>
                             <span>→</span>
                         </a>
+                        <div class="eco-rating" title="Steam Workshop" aria-label="15 positive ratings">
+                            <svg class="eco-rating-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M7 10v12"/>
+                                <path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/>
+                            </svg>
+                            <span class="eco-rating-count">15</span>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Unified Wide Expandable Mod Mechanics Window -->
-            <div class="eco-mechanics-box mb-8">
-                <div class="eco-mechanics-bg" aria-hidden="true">
-                    <canvas id="cec-eco-lines" class="eco-mechanics-canvas"></canvas>
+            <!-- Unit Preview Cards (replaces old 01-04 pillars block) -->
+            <div id="hangar" class="pt-4">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8">
+                    <div>
+                        <h3 class="about-h3" data-i18n="hangar_title">Техніка та спецмеханіки</h3>
+                        <p class="text-sm text-[#979797] mt-1.5" data-i18n="hangar_hint">Клікніть по картці, щоб переглянути характеристики та особливості юніта</p>
+                    </div>
+
+                    <div class="hangar-controls" role="toolbar" aria-label="Unit card filters">
+                        <div class="hangar-filter-group" role="tablist" aria-label="Faction filter">
+                            <button type="button" id="filter-all" data-filter="all" role="tab" aria-selected="true"
+                                    class="filter-btn is-active">Усі</button>
+                            <button type="button" id="filter-ESU" data-filter="ESU" role="tab" aria-selected="false"
+                                    class="filter-btn">ESU</button>
+                            <button type="button" id="filter-AFUS" data-filter="AFUS" role="tab" aria-selected="false"
+                                    class="filter-btn">AFUS</button>
+                        </div>
+
+                        <span class="hangar-controls-sep" aria-hidden="true"></span>
+
+                        <button type="button" id="flip-all-btn" class="hangar-flip-btn">
+                            <span data-flip-label>Обернути</span>
+                        </button>
+                    </div>
                 </div>
 
-                <!-- Wide-interval 50% white dashed hover border (scales seamlessly as box expands) -->
+                <div id="hangar-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                    <!-- Injected by js/app.js -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. INSTALLATION (Redesigned to match Hero + About Core) ==================== -->
+    <section id="install" class="inst-section relative border-b border-white/15 overflow-hidden">
+        <div class="cec-container relative z-10">
+
+            <!-- Section Header (aligned 1:1 with #about-cec typography) -->
+            <div class="about-eyebrow">
+                <img src="assets/figma/dots-nine.svg" alt="" width="16" height="16" class="about-eyebrow-icon">
+                <span class="about-eyebrow-text" data-i18n="inst_eyebrow">ВСТАНОВЛЕННЯ</span>
+            </div>
+
+            <h2 class="font-unbounded font-bold text-2xl sm:text-[28px] leading-tight text-white tracking-tight cec-heading-smear mb-5" data-i18n="inst_title">Встановлення за 30 секунд</h2>
+
+            <div class="about-copy mb-7">
+                <p class="about-p" data-i18n="inst_sub">
+                    Готовий архів зі сторінки GitHub Releases вже містить налаштований <span class="about-mono-lime">BepInEx 5.4</span> та <span class="about-mono-lime">CEC.dll</span>.
+                </p>
+            </div>
+
+            <!-- 3-Step Setup Chain (echoing #about-cec chain-reaction hover flow) -->
+            <div class="about-steps-row inst-steps-row">
+                <div class="about-step-card inst-step-card">
+                    <div class="inst-step-meta">
+                        <span class="inst-step-num">01</span>
+                        <span class="inst-step-rule" aria-hidden="true"></span>
+                    </div>
+                    <h3 class="about-step-title" data-i18n="step_1_title">Завантаж архів з Releases</h3>
+                    <p class="about-step-desc inst-step-desc" data-i18n="step_1_desc">Відкрий сторінку GitHub Releases та завантаж <code class="font-mono text-[#bdf579]">CEC_v1.0.zip</code> (BepInEx + ядро всередині).</p>
+                </div>
+
+                <span class="about-step-arrow" aria-hidden="true">
+                    <img src="assets/figma/caret-right.svg" alt="" width="16" height="16">
+                </span>
+
+                <div class="about-step-card inst-step-card">
+                    <div class="inst-step-meta">
+                        <span class="inst-step-num">02</span>
+                        <span class="inst-step-rule" aria-hidden="true"></span>
+                    </div>
+                    <h3 class="about-step-title" data-i18n="step_2_title">Відкрий теку гри</h3>
+                    <p class="about-step-desc inst-step-desc" data-i18n="step_2_desc">У Steam натисни ПКМ по <strong>112 Operator</strong> → <em>Керування</em> → <em>Переглянути локальні файли</em>.</p>
+                </div>
+
+                <span class="about-step-arrow" aria-hidden="true">
+                    <img src="assets/figma/caret-right.svg" alt="" width="16" height="16">
+                </span>
+
+                <div class="about-step-card inst-step-card">
+                    <div class="inst-step-meta">
+                        <span class="inst-step-num">03</span>
+                        <span class="inst-step-rule" aria-hidden="true"></span>
+                    </div>
+                    <h3 class="about-step-title" data-i18n="step_3_title">Розпакуй і підпишись</h3>
+                    <p class="about-step-desc inst-step-desc" data-i18n="step_3_desc">Перетягни файли з архіву поруч із <code class="font-mono text-white">Operator 112.exe</code> та підпишись на ESU / AFUS у Workshop.</p>
+                </div>
+            </div>
+
+            <!-- Unified Architectural Deployment & Safety Console (matching .eco-mechanics-box + Hero CTA) -->
+            <div class="inst-console">
+                <div class="inst-console-ambient" aria-hidden="true"></div>
+
+                <!-- Wide-interval 50% white dashed hover border matching #about-cec -->
                 <svg class="eco-hover-border" aria-hidden="true">
-                    <rect x="0.5" y="0.5" width="calc(100% - 1px)" height="calc(100% - 1px)" fill="none" stroke="rgba(255, 255, 255, 0.5)" stroke-width="1" stroke-dasharray="18 14"/>
+                    <rect x="0.5" y="0.5" width="calc(100% - 1px)" height="calc(100% - 1px)" rx="4" ry="4" fill="none" stroke="rgba(255, 255, 255, 0.5)" stroke-width="1" stroke-dasharray="18 14"/>
                 </svg>
 
-                <!-- Corner architectural ticks -->
-                <span class="eco-corner eco-corner--tl" aria-hidden="true"></span>
-                <span class="eco-corner eco-corner--tr" aria-hidden="true"></span>
-                <span class="eco-corner eco-corner--bl" aria-hidden="true"></span>
-                <span class="eco-corner eco-corner--br" aria-hidden="true"></span>
-
-                <div class="relative z-10">
-                    <!-- Top 2 Columns: Unique mechanics aligned under ESU (left) and AFUS (right), loaded from data/mechanics.json -->
-                    <div class="grid grid-cols-1 lg:grid-cols-2">
-                        <!-- ESU Unique Mechanics -->
-                        <div class="p-6 sm:p-8 lg:border-r lg:border-dashed lg:border-white/15">
-                            <div class="font-mono text-[10.5px] uppercase tracking-widest text-neutral-400 mb-1.5" data-i18n="mech_esu_eyebrow">ESU // УКРАЇНА</div>
-                            <h3 class="font-fixel font-bold text-lg sm:text-xl text-white tracking-wide uppercase mb-4" data-i18n="mech_esu_title">Реалізовані механіки у ESU</h3>
-                            <ul id="eco-mech-esu" class="eco-mech-list">
-                                <!-- Injected from docs/data/mechanics.json -->
-                            </ul>
+                <div class="inst-console-grid relative z-10">
+                    <!-- Left Zone: Game Directory Blueprint -->
+                    <div class="inst-zone inst-zone--tree">
+                        <div class="inst-zone-head">
+                            <span class="font-mono text-xs text-[#979797] truncate">...\steamapps\common\<span class="text-white">112 Operator\</span></span>
                         </div>
 
-                        <!-- AFUS Unique Mechanics -->
-                        <div class="p-6 sm:p-8 border-t border-dashed border-white/15 lg:border-t-0">
-                            <div class="font-mono text-[10.5px] uppercase tracking-widest text-neutral-400 mb-1.5" data-i18n="mech_afus_eyebrow">AFUS // США</div>
-                            <h3 class="font-fixel font-bold text-lg sm:text-xl text-white tracking-wide uppercase mb-4" data-i18n="mech_afus_title">Реалізовані механіки у AFUS</h3>
-                            <ul id="eco-mech-afus" class="eco-mech-list">
-                                <!-- Injected from docs/data/mechanics.json -->
-                            </ul>
-                        </div>
-                    </div>
-
-                    <!-- Bottom Shared Mechanics Band -->
-                    <div class="px-6 py-5 sm:px-8 sm:py-6 border-t border-dashed border-white/15 bg-[#131313]/55">
-                        <div class="flex items-center justify-between gap-3 mb-3.5 flex-wrap">
-                            <div class="flex items-center gap-2.5">
-                                <span class="w-1.5 h-1.5 bg-[#bdf579]"></span>
-                                <h4 class="font-mono text-xs uppercase tracking-widest text-white font-semibold" data-i18n="mech_shared_title">Спільні механіки ядра CEC для обох модів</h4>
+                        <div class="inst-tree font-mono" role="list" aria-label="112 Operator directory layout">
+                            <div class="inst-tree-row" role="listitem">
+                                <span class="inst-tree-branch">├── <span class="text-white font-semibold">Operator 112.exe</span></span>
+                                <span class="inst-tree-comment"># Game executable</span>
                             </div>
-                            <span class="font-mono text-[10px] text-neutral-500" data-i18n="mech_expand_hint">Клікніть по пункту, щоб розгорнути опис і приклад</span>
+                            <div class="inst-tree-row" role="listitem">
+                                <span class="inst-tree-branch">├── <span class="text-neutral-200">winhttp.dll</span></span>
+                                <span class="inst-tree-comment"># BepInEx 5.4 proxy</span>
+                            </div>
+                            <div class="inst-tree-row" role="listitem">
+                                <span class="inst-tree-branch">├── <span class="text-neutral-200">doorstop_config.ini</span></span>
+                                <span class="inst-tree-comment"># Loader config</span>
+                            </div>
+                            <div class="inst-tree-row inst-tree-row--dir" role="listitem">
+                                <span class="inst-tree-branch">└── <span class="text-neutral-300">BepInEx/</span></span>
+                                <span class="inst-tree-comment"></span>
+                            </div>
+                            <div class="inst-tree-row" role="listitem">
+                                <span class="inst-tree-branch">&nbsp;&nbsp;&nbsp;&nbsp;├── config/<span class="text-neutral-200">com.cloxedy.cec.cfg</span></span>
+                                <span class="inst-tree-comment"># Auto-generated config</span>
+                            </div>
+                            <div class="inst-tree-row inst-tree-row--core" role="listitem">
+                                <span class="inst-tree-branch">&nbsp;&nbsp;&nbsp;&nbsp;└── plugins/CEC/<span class="text-[#bdf579] font-semibold">CEC.dll</span></span>
+                                <span class="inst-tree-comment text-[#bdf579]/80"># cloxedy's Extended Core</span>
+                            </div>
                         </div>
-                        <div id="eco-mech-shared" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 items-start">
-                            <!-- Injected from docs/data/mechanics.json -->
+
+                        <div class="inst-tree-foot font-mono">
+                            <span>PluginGuid: <span class="text-[#bdf579]">com.cloxedy.cec</span></span>
+                            <span class="text-[#737373]">BepInEx 5.4 • HarmonyX</span>
+                        </div>
+                    </div>
+
+                    <!-- Right Zone: Open-Source & Safe + Download Actions -->
+                    <div class="inst-zone inst-zone--safe">
+                        <div>
+                            <div class="inst-zone-head">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-2 h-2 rounded-full bg-[#bdf579] shadow-[0_0_8px_rgba(189,245,121,0.75)]"></span>
+                                    <span class="font-mono text-xs font-semibold text-white uppercase tracking-wider">Open-Source &amp; Safe</span>
+                                </div>
+                                <span class="font-mono text-[10.5px] text-[#737373]">LGPL-2.1 / C#</span>
+                            </div>
+
+                            <div class="space-y-3 mt-4">
+                                <p class="inst-safe-p" data-i18n="inst_note">
+                                    Файли .dll та BepInEx ніколи не завантажуються у Steam Workshop — лише офіційна сторінка GitHub Releases з відкритим вихідним кодом.
+                                </p>
+                                <p class="inst-safe-p" data-i18n="inst_bepinex_note">
+                                    Усе необхідне вже є в одному моєму архіві, але якщо вам так спокійніше — можете завантажити BepInEx 5.4 окремо з офіційного репозиторію та додати CEC.dll вручну.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="inst-actions mt-6">
+                            <a href="https://github.com/cloxedy/CEC/releases" target="_blank" rel="noopener noreferrer"
+                               class="inst-primary-cta">
+                                <span data-i18n="inst_cta_releases">Відкрити GitHub Releases →</span>
+                            </a>
+
+                            <a href="https://github.com/BepInEx/BepInEx/releases" target="_blank" rel="noopener noreferrer"
+                               class="inst-secondary-cta">
+                                <span data-i18n="inst_bepinex_link">Офіційний BepInEx (GitHub, LGPL-2.1)</span>
+                                <span aria-hidden="true" class="text-neutral-400">↗</span>
+                            </a>
                         </div>
                     </div>
                 </div>
-            </div>
 
-            <!-- 4 Core Architecture Pillars -->
-            <div class="editorial-panel p-6 sm:p-7 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                <div class="flex gap-3.5">
-                    <div class="w-9 h-9 rounded-lg bg-[#191919] border border-white/20 flex items-center justify-center shrink-0 font-mono text-[#bdf579] font-bold text-xs">01</div>
-                    <div>
-                        <h4 class="font-semibold text-white text-sm mb-1" data-i18n="how_1_title">Одне ядро для всіх модів</h4>
-                        <p class="text-xs text-[#979797] leading-relaxed" data-i18n="how_1_desc">CEC встановлюється один раз і одразу працює з усіма модами екосистеми. Техніка, баланс і озвучка підтягуються автоматично через Steam Workshop.</p>
-                    </div>
-                </div>
-                <div class="flex gap-3.5">
-                    <div class="w-9 h-9 rounded-lg bg-[#191919] border border-white/20 flex items-center justify-center shrink-0 font-mono text-[#bdf579] font-bold text-xs">02</div>
-                    <div>
-                        <h4 class="font-semibold text-white text-sm mb-1" data-i18n="how_2_title">Миттєве перемикання</h4>
-                        <p class="text-xs text-[#979797] leading-relaxed" data-i18n="how_2_desc">Керуй модами у звичайному меню гри — ядро саме підхопить активні паки без перезапуску та ручної метушні з файлами.</p>
-                    </div>
-                </div>
-                <div class="flex gap-3.5">
-                    <div class="w-9 h-9 rounded-lg bg-[#191919] border border-white/20 flex items-center justify-center shrink-0 font-mono text-[#bdf579] font-bold text-xs">03</div>
-                    <div>
-                        <h4 class="font-semibold text-white text-sm mb-1" data-i18n="how_3_title">Безпечно для базової гри</h4>
-                        <p class="text-xs text-[#979797] leading-relaxed" data-i18n="how_3_desc">Якщо прибрати CEC, самі моди й збереження не зламаються — просто працюватиме стандартний контент 112 Operator без розширених механік.</p>
-                    </div>
-                </div>
-                <div class="flex gap-3.5">
-                    <div class="w-9 h-9 rounded-lg bg-[#191919] border border-white/20 flex items-center justify-center shrink-0 font-mono text-[#bdf579] font-bold text-xs">04</div>
-                    <div>
-                        <h4 class="font-semibold text-white text-sm mb-1" data-i18n="how_4_title">Захист від вильотів</h4>
-                        <p class="text-xs text-[#979797] leading-relaxed" data-i18n="how_4_desc">Якщо колись вийде мод під новішу версію CEC, гра не вилетить — несумісний пак тихо пропуститься, а в меню з’явиться підказка про оновлення.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== 5. INSTALLATION ==================== -->
-    <section id="install" class="relative py-16 sm:py-20 border-b border-white/15 overflow-hidden">
-        <div class="cec-container relative z-10">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-                <div>
-                    <div class="font-mono text-xs uppercase tracking-widest text-[#bdf579] mb-2" data-i18n="inst_eyebrow">// ВСТАНОВЛЕННЯ</div>
-                    <h2 class="font-euro font-bold text-2xl sm:text-4xl text-white tracking-tight" data-i18n="inst_title">Встановлення за 30 секунд</h2>
-                    <p class="text-sm text-[#979797] mt-2" data-i18n="inst_sub">Готовий архів зі сторінки GitHub Releases вже містить налаштований BepInEx 5.4 та CEC.dll.</p>
-                </div>
-                <a href="https://github.com/cloxedy/CEC/releases" target="_blank" rel="noopener noreferrer"
-                   class="editorial-btn editorial-btn--lime font-mono text-xs self-start md:self-auto">
-                    <span data-i18n="inst_cta_releases">Відкрити GitHub Releases →</span>
-                </a>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
-                <div class="editorial-panel p-6">
-                    <div class="font-mono text-xs text-[#bdf579] mb-3">STEP 01</div>
-                    <h3 class="font-semibold text-white text-base mb-2" data-i18n="step_1_title">Завантаж архів з Releases</h3>
-                    <p class="text-sm text-[#979797] leading-relaxed" data-i18n="step_1_desc">Відкрий сторінку GitHub Releases та завантаж <code class="font-mono text-[#bdf579]">CEC_v1.0.zip</code> (BepInEx + ядро всередині).</p>
-                </div>
-
-                <div class="editorial-panel p-6">
-                    <div class="font-mono text-xs text-[#bdf579] mb-3">STEP 02</div>
-                    <h3 class="font-semibold text-white text-base mb-2" data-i18n="step_2_title">Відкрий папку гри</h3>
-                    <p class="text-sm text-[#979797] leading-relaxed" data-i18n="step_2_desc">У Steam натисни ПКМ по <strong>112 Operator</strong> → <em>Керування</em> → <em>Переглянути локальні файли</em>.</p>
-                </div>
-
-                <div class="editorial-panel p-6">
-                    <div class="font-mono text-xs text-[#bdf579] mb-3">STEP 03</div>
-                    <h3 class="font-semibold text-white text-base mb-2" data-i18n="step_3_title">Розпакуй і підпишись</h3>
-                    <p class="text-sm text-[#979797] leading-relaxed" data-i18n="step_3_desc">Перетягни файли з архіву поруч із <code class="font-mono text-white">Operator 112.exe</code> та підпишись на ESU / AFUS у Workshop.</p>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
-                <div class="editorial-panel p-5 sm:p-6 lg:col-span-2 flex flex-col">
-                    <div class="flex items-center justify-between gap-2 mb-3 pb-2.5 border-b border-white/15 flex-wrap">
-                        <span class="font-mono text-xs text-[#979797]">...\steamapps\common\112 Operator\</span>
-                        <span class="font-mono text-[10px] uppercase px-2.5 py-0.5 rounded bg-[#bdf579]/15 text-[#bdf579] border border-[#bdf579]/35" data-i18n="inst_tree_badge">Структура v1.0</span>
-                    </div>
-                    <pre class="my-auto py-1 font-mono text-xs sm:text-sm leading-relaxed text-neutral-300 overflow-x-auto"><code>├── <span class="text-white font-semibold">Operator 112.exe</span>
-├── <span class="text-white">winhttp.dll</span>                      <span class="text-[#737373]"># BepInEx 5.4 proxy</span>
-├── <span class="text-white">doorstop_config.ini</span>              <span class="text-[#737373]"># Loader config</span>
-└── BepInEx/
-    ├── config/
-    │   └── <span class="text-neutral-200">com.cloxedy.cec.cfg</span>      <span class="text-[#737373]"># Auto-generated config</span>
-    └── plugins/
-        └── CEC/
-            └── <span class="text-[#bdf579] font-semibold">CEC.dll</span>              <span class="text-[#737373]"># cloxedy's Extended Core</span></code></pre>
-                </div>
-
-                <div class="editorial-panel p-5 sm:p-6 flex flex-col justify-between gap-4">
-                    <div class="space-y-3">
-                        <div class="flex items-center gap-2.5">
-                            <span class="w-2.5 h-2.5 rounded-full bg-[#bdf579]"></span>
-                            <span class="font-mono text-xs font-semibold text-white uppercase tracking-wider">Open-Source &amp; Safe</span>
+                <!-- Integrated Bottom Bar: Version Compatibility & Support Contact -->
+                <div class="inst-console-footer relative z-10">
+                    <div class="flex items-start sm:items-center gap-3.5 min-w-0">
+                        <div class="w-8 h-8 rounded-[3px] bg-[#bdf579]/10 border border-[#bdf579]/35 flex items-center justify-center shrink-0 text-[#bdf579]" aria-hidden="true">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M12 16v-4"/>
+                                <path d="M12 8h.01"/>
+                            </svg>
                         </div>
-                        <p class="text-xs text-[#979797] leading-relaxed" data-i18n="inst_note">
-                            Файли .dll та BepInEx ніколи не завантажуються у Steam Workshop — лише офіційна сторінка GitHub Releases з відкритим вихідним кодом.
-                        </p>
-                        <p class="text-xs text-[#979797] leading-relaxed" data-i18n="inst_bepinex_note">
-                            Усе необхідне вже є в одному моєму архіві, але якщо вам так спокійніше — можете завантажити BepInEx 5.4 окремо з офіційного репозиторію та додати CEC.dll вручну.
-                        </p>
+                        <div class="min-w-0">
+                            <div class="font-mono text-[11px] font-semibold text-white uppercase tracking-wider mb-0.5" data-i18n="inst_compat_title">Сумісність версій</div>
+                            <p class="inst-compat-p" data-i18n="inst_compat_desc">
+                                Ядро протестовано на версії гри <span class="text-white font-mono">1.17.4</span> (<span class="text-white font-mono">збірка 24203628</span>). Працездатність на інших версіях не гарантується.
+                            </p>
+                        </div>
                     </div>
-                    <div class="space-y-3">
-                        <a href="https://github.com/BepInEx/BepInEx/releases" target="_blank" rel="noopener noreferrer"
-                           class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-white/[0.04] border border-white/15 hover:border-[#bdf579]/60 hover:text-[#bdf579] font-mono text-[11px] text-neutral-200 transition-colors">
-                            <span data-i18n="inst_bepinex_link">Офіційний BepInEx (GitHub, LGPL-2.1)</span>
-                            <span aria-hidden="true">↗</span>
+
+                    <!-- Вставь свою ссылку на чат/контакт в href ниже -->
+                    <div class="inst-support-box">
+                        <div class="hidden sm:block text-right">
+                            <div class="font-mono text-[10px] uppercase tracking-wider text-[#979797]" data-i18n="inst_help_label">Потрібна допомога?</div>
+                            <div class="text-xs text-neutral-300 font-light" data-i18n="inst_help_sub">Питання чи баги</div>
+                        </div>
+                        <a id="contact-help-link" href="#contact" target="_blank" rel="noopener noreferrer"
+                           class="editorial-btn editorial-btn--lime font-mono text-xs whitespace-nowrap w-full sm:w-auto py-2 px-4">
+                            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                            </svg>
+                            <span data-i18n="inst_help_btn">Зв’язатися</span>
+                            <span aria-hidden="true">→</span>
                         </a>
-                        <div class="font-mono text-[11px] text-[#979797] border-t border-white/15 pt-3">
-                            PluginGuid: <span class="text-[#bdf579]">com.cloxedy.cec</span>
-                        </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Version Compatibility Notice & Support Contact -->
-            <div class="editorial-panel mt-6 p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-5">
-                <div class="flex items-start gap-3.5 min-w-0">
-                    <div class="w-9 h-9 rounded-lg bg-[#bdf579]/10 border border-[#bdf579]/35 flex items-center justify-center shrink-0 text-[#bdf579] mt-0.5" aria-hidden="true">
-                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="10"/>
-                            <path d="M12 16v-4"/>
-                            <path d="M12 8h.01"/>
-                        </svg>
-                    </div>
-                    <div class="min-w-0">
-                        <div class="font-mono text-xs font-semibold text-white uppercase tracking-wider mb-1.5" data-i18n="inst_compat_title">Сумісність версій</div>
-                        <p class="text-xs sm:text-sm text-[#979797] leading-relaxed" data-i18n="inst_compat_desc">
-                            Ядро протестовано на версії гри <span class="text-white font-mono">1.17.4</span> (<span class="text-white font-mono">збірка 24203628</span>). Працездатність на інших версіях не гарантується.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Вставь свою ссылку на чат/контакт в href ниже -->
-                <div class="flex items-center gap-3 shrink-0 md:border-l md:border-white/15 md:pl-5">
-                    <div class="hidden sm:block text-right">
-                        <div class="font-mono text-[10px] uppercase tracking-wider text-[#979797]" data-i18n="inst_help_label">Потрібна допомога?</div>
-                        <div class="text-xs text-neutral-300" data-i18n="inst_help_sub">Питання чи баги</div>
-                    </div>
-                    <a id="contact-help-link" href="#contact" target="_blank" rel="noopener noreferrer"
-                       class="editorial-btn editorial-btn--lime font-mono text-xs whitespace-nowrap w-full sm:w-auto">
-                        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-                        </svg>
-                        <span data-i18n="inst_help_btn">Зв’язатися</span>
-                        <span aria-hidden="true">→</span>
-                    </a>
-                </div>
-            </div>
         </div>
     </section>
 
-    <!-- ==================== 6. FOOTER ==================== -->
-    <footer class="bg-[#131313] py-10">
+    <!-- ==================== 5. FOOTER + CLOSING ASCII CEC ==================== -->
+    <footer class="bg-[#131313] pt-10 pb-6">
         <div class="cec-footer-inner flex flex-col sm:flex-row items-center justify-between gap-6">
             <div>
                 <div class="font-euro font-bold text-lg text-white">CEC <span class="font-mono text-xs text-[#979797] font-normal">— cloxedy's Extended Core</span></div>
@@ -453,6 +582,22 @@
                 <a href="https://steamcommunity.com/app/793460/workshop/" target="_blank" rel="noopener noreferrer" class="hover:text-[#bdf579] transition-colors">Steam ESU</a>
                 <span class="text-white/20">•</span>
                 <a href="https://steamcommunity.com/app/793460/workshop/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Steam AFUS</a>
+            </div>
+        </div>
+
+        <!-- Closing ASCII CEC Wordmark Animation -->
+        <div class="cec-ascii-wrap" aria-hidden="true">
+            <canvas id="cec-footer-ascii" class="cec-ascii-canvas"></canvas>
+        </div>
+
+        <!-- Closing A-10 Thunderbolt II Front-Projection Blueprint (disabled, preserved for later) -->
+        <div class="cec-a10-wrap" hidden aria-hidden="true">
+            <div class="cec-a10-stage">
+                <div class="cec-a10-mode-switch" role="group" aria-label="A-10 projection render mode">
+                    <button type="button" class="cec-a10-mode-btn is-active" data-a10-mode="blueprint" aria-pressed="true">BLUEPRINT</button>
+                    <button type="button" class="cec-a10-mode-btn" data-a10-mode="ascii" aria-pressed="false">ASCII</button>
+                </div>
+                <canvas id="cec-footer-a10" class="cec-a10-canvas" aria-label="A-10 Thunderbolt II front projection blueprint"></canvas>
             </div>
         </div>
     </footer>
@@ -482,13 +627,19 @@
     <!-- Modular Application Scripts -->
     <script defer src="js/hero-santa.js"></script>
     <script defer src="js/hero-snow.js"></script>
-    <script defer src="js/eco-lines.js?v=3"></script>
+    <script defer src="js/eco-lines.js?v=6"></script>
+    <script defer src="js/eco-hover-fx.js?v=6"></script>
     <script defer src="js/diff-bar.js"></script>
     <script defer src="js/refract-shader.js"></script>
-    <script defer src="js/i18n.js?v=3"></script>
+    <script defer src="js/i18n.js?v=18"></script>
     <script defer src="js/artworks.js"></script>
-    <script defer src="js/units.js"></script>
+    <script defer src="js/units.js?v=2"></script>
+    <script defer src="js/mechanics.js?v=5"></script>
     <script defer src="js/cards-3d.js"></script>
-    <script defer src="js/app.js?v=3"></script>
+    <script defer src="js/footer-ascii.js?v=2"></script>
+    <script defer src="js/footer-a10.js?v=3"></script>
+    <script defer src="js/app.js?v=16"></script>
 </body>
 </html>
+
+

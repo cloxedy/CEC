@@ -1,7 +1,7 @@
 /* =========================================================
    CEC — Display Pixel Matrix Background & Mechanics Accordions
    Finalized preset: 3px display pixels, soft #bdf579 glow,
-   2px blur, slow smooth phosphor fade, corner mask, 60fps.
+   1px blur, slow smooth phosphor fade, corner mask, 60fps.
    Zero-stretch buffered canvas preserves state during expand.
    ========================================================= */
 (function () {
@@ -16,7 +16,7 @@
     var SPEED_MULT = 0.55;    // slow
     var GLOW_HALO_A = 0.09;   // soft
     var CORE_A = 0.56;        // soft
-    var BLUR_PX = 2;
+    var BLUR_PX = 1;
 
     var canvas = null;
     var bgWrap = null;
@@ -35,10 +35,6 @@
     var pxTarget = new Float32Array(0);
     var pxDecay = new Float32Array(0);
     var pxStaticCanvas = null;
-
-    function isSafeAssetPath(p) {
-        return typeof p === 'string' && /^assets\/[a-zA-Z0-9_\-./]+$/.test(p) && p.indexOf('..') === -1;
-    }
 
     function applyVisualStyles() {
         if (!bgWrap || !canvas) return;
@@ -207,38 +203,6 @@
         if (!reducedMotion && isInView && !document.hidden) start();
     }
 
-    function loadItemPhoto(item) {
-        if (item._photoChecked) return;
-        item._photoChecked = true;
-        var slot = item.querySelector('.eco-mech-photo');
-        var img = slot ? slot.querySelector('.eco-mech-photo-img') : null;
-        if (!slot || !img) return;
-
-        var directSrc = (slot.getAttribute('data-photo-src') || '').trim().replace(/^\/+/, '');
-        var base = (slot.getAttribute('data-photo-base') || '').trim().replace(/^\/+/, '');
-        var candidates = [];
-        if (isSafeAssetPath(directSrc)) candidates.push(directSrc);
-        if (isSafeAssetPath(base)) {
-            candidates.push(base + '.jpg', base + '.png', base + '.webp', base + '.gif');
-        }
-
-        var idx = 0;
-        var tryNext = function () {
-            if (idx < candidates.length) {
-                img.src = candidates[idx++];
-            } else {
-                slot.classList.remove('has-photo');
-                img.style.display = 'none';
-            }
-        };
-        img.addEventListener('load', function () {
-            slot.classList.add('has-photo');
-            img.style.display = 'block';
-        });
-        img.addEventListener('error', tryNext);
-        tryNext();
-    }
-
     function bindAccordions(root) {
         var scope = root || document;
         scope.querySelectorAll('.eco-mech-trigger').forEach(function (btn) {
@@ -249,12 +213,7 @@
                 if (!item) return;
                 var isOpen = item.classList.toggle('is-open');
                 btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-                if (isOpen) loadItemPhoto(item);
             });
-            var existingItem = btn.closest('.eco-mech-item');
-            if (existingItem && existingItem.classList.contains('is-open')) {
-                loadItemPhoto(existingItem);
-            }
         });
     }
 
