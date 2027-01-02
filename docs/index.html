@@ -23,7 +23,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
 
     <!-- Modular Stylesheets -->
-    <link rel="stylesheet" href="css/main.css?v=24">
+    <link rel="stylesheet" href="css/main.css?v=25">
     <link rel="stylesheet" href="css/cards-3d.css?v=4">
 </head>
 <body class="antialiased selection:bg-[#bdf579]/30 selection:text-[#bdf579]">
@@ -75,19 +75,20 @@
                 <a href="#install" data-i18n="nav_install">ВСТАНОВЛЕННЯ</a>
             </nav>
 
-            <!-- Language Switcher: UA (#bdf579) / EN (#979797) (x=1180) -->
-            <div class="figma-lang" role="group" aria-label="Language">
-                <button type="button" id="lang-ua" class="figma-lang-btn is-active" aria-pressed="true">UA</button>
-                <button type="button" id="lang-en" class="figma-lang-btn" aria-pressed="false">EN</button>
-            </div>
+            <!-- Right Actions: Language Switcher + GitHub Pill -->
+            <div class="figma-header-actions">
+                <div class="figma-lang" role="group" aria-label="Language">
+                    <button type="button" id="lang-ua" class="figma-lang-btn is-active" aria-pressed="true">UA</button>
+                    <button type="button" id="lang-en" class="figma-lang-btn" aria-pressed="false">EN</button>
+                </div>
 
-            <!-- GitHub Pill (x=1252, 140x35) -->
-            <a href="https://github.com/cloxedy/CEC/releases" target="_blank" rel="noopener noreferrer" class="figma-github-pill">
-                <span class="figma-github-icon" aria-hidden="true">
-                    <img src="assets/figma/github-icon.svg" alt="" width="26" height="25">
-                </span>
-                <span class="figma-github-label">GitHub</span>
-            </a>
+                <a href="https://github.com/cloxedy/CEC/releases" target="_blank" rel="noopener noreferrer" class="figma-github-pill">
+                    <span class="figma-github-icon" aria-hidden="true">
+                        <img src="assets/figma/github-icon.svg" alt="" width="26" height="25">
+                    </span>
+                    <span class="figma-github-label">GitHub</span>
+                </a>
+            </div>
         </div>
     </header>
 
@@ -543,13 +544,12 @@
                         </div>
                     </div>
 
-                    <!-- Вставь свою ссылку на чат/контакт в href ниже -->
                     <div class="inst-support-box">
                         <div class="hidden sm:block text-right">
                             <div class="font-mono text-[10px] uppercase tracking-wider text-[#979797]" data-i18n="inst_help_label">Потрібна допомога?</div>
                             <div class="text-xs text-neutral-300 font-light" data-i18n="inst_help_sub">Питання чи баги</div>
                         </div>
-                        <a id="contact-help-link" href="#contact" target="_blank" rel="noopener noreferrer"
+                        <a id="contact-help-link" href="https://steamcommunity.com/workshop/filedetails/discussion/3421962474/612037567209089449/" target="_blank" rel="noopener noreferrer"
                            class="editorial-btn editorial-btn--lime font-mono text-xs whitespace-nowrap w-full sm:w-auto py-2 px-4">
                             <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
